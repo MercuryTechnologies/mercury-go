@@ -456,7 +456,8 @@ func (r *CreateCardRequestCardConfigurationParam) UnmarshalJSON(data []byte) err
 type CreateCardRequestSpendLimitParam struct {
 	// Maximum total spend allowed per interval, in cents.
 	AmountCents int64 `json:"amountCents" api:"required"`
-	// Rolling window the limit applies to.
+	// Rolling window the limit applies to. Has no effect on single-use cards, which
+	// close after their first approved purchase.
 	//
 	// Any of "daily", "weekly", "monthly", "yearly".
 	Interval SpendLimitInterval `json:"interval,omitzero" api:"required"`
@@ -503,7 +504,8 @@ const (
 type SpendLimit struct {
 	// Maximum total spend allowed per interval, in cents.
 	AmountCents int64 `json:"amountCents" api:"required"`
-	// Rolling window the limit applies to.
+	// Rolling window the limit applies to. Has no effect on single-use cards, which
+	// close after their first approved purchase.
 	//
 	// Any of "daily", "weekly", "monthly", "yearly".
 	Interval SpendLimitInterval `json:"interval" api:"required"`
@@ -541,7 +543,8 @@ func (r SpendLimit) ToParam() SpendLimitParam {
 type SpendLimitParam struct {
 	// Maximum total spend allowed per interval, in cents.
 	AmountCents int64 `json:"amountCents" api:"required"`
-	// Rolling window the limit applies to.
+	// Rolling window the limit applies to. Has no effect on single-use cards, which
+	// close after their first approved purchase.
 	//
 	// Any of "daily", "weekly", "monthly", "yearly".
 	Interval SpendLimitInterval `json:"interval,omitzero" api:"required"`
