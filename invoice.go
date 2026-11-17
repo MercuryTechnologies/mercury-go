@@ -248,6 +248,9 @@ type LineItemData struct {
 	Quantity float64 `json:"quantity" api:"required"`
 	// the price of one unit of the item before sales tax
 	UnitPrice float64 `json:"unitPrice" api:"required"`
+	// The ID of an invoicing product. Use the /api/v1/ar/products endpoint to list
+	// your products.
+	ProductID string `json:"productId" api:"nullable" format:"uuid"`
 	// the sales tax applied to this item
 	SalesTaxRate float64 `json:"salesTaxRate" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -255,6 +258,7 @@ type LineItemData struct {
 		Name         respjson.Field
 		Quantity     respjson.Field
 		UnitPrice    respjson.Field
+		ProductID    respjson.Field
 		SalesTaxRate respjson.Field
 		ExtraFields  map[string]respjson.Field
 		raw          string
@@ -286,6 +290,9 @@ type LineItemDataParam struct {
 	Quantity float64 `json:"quantity" api:"required"`
 	// the price of one unit of the item before sales tax
 	UnitPrice float64 `json:"unitPrice" api:"required"`
+	// The ID of an invoicing product. Use the /api/v1/ar/products endpoint to list
+	// your products.
+	ProductID param.Opt[string] `json:"productId,omitzero" format:"uuid"`
 	// the sales tax applied to this item
 	SalesTaxRate param.Opt[float64] `json:"salesTaxRate,omitzero"`
 	paramObj
