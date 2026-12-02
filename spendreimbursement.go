@@ -211,6 +211,28 @@ func (r *SpendReimbursementService) MarkPaid(ctx context.Context, reimbursementI
 	return err
 }
 
+// Undo a paid-outside-Mercury mark and return the reimbursement to pending review.
+// The token’s user needs the “Reimbursement approval and submission” or “Policy
+// management and approval” permission, and the token needs the
+// `reimbursements:manage` scope or Read and Write access. Access to the
+// organization’s reimbursement account isn’t required. Self-unmarking works only
+// when the organization allows self-approval or has only one admin. Reimbursements
+// that aren’t marked paid outside Mercury can’t be unmarked.
+func (r *SpendReimbursementService) UnmarkPaid(ctx context.Context, reimbursementID string, body SpendReimbursementUnmarkPaidParams, opts ...option.RequestOption) (err error) {
+	if !param.IsOmitted(body.IdempotencyKey) {
+		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", body.IdempotencyKey.Value)))
+	}
+	opts = slices.Concat(r.options, opts)
+	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
+	if reimbursementID == "" {
+		err = errors.New("missing required reimbursementId parameter")
+		return err
+	}
+	path := fmt.Sprintf("spend/reimbursements/%s/unmark-paid", reimbursementID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, nil, opts...)
+	return err
+}
+
 // Public view of a single reimbursement, keyed on the stable 'ExpenseId'.
 type Reimbursement struct {
 	// ID for the expense
@@ -687,4 +709,9 @@ func (r SpendReimbursementMarkPaidParams) MarshalJSON() (data []byte, err error)
 }
 func (r *SpendReimbursementMarkPaidParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
+}
+
+type SpendReimbursementUnmarkPaidParams struct {
+	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
+	paramObj
 }
