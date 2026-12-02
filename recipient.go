@@ -430,6 +430,9 @@ func (r *InternationalWireRoutingInfo) UnmarshalJSON(data []byte) error {
 }
 
 type InternationalWireRoutingInfoCountrySpecific struct {
+	// Extra data for Argentine recipients of international wires. Column requires it
+	// for ARS transfers to banks in Argentina.
+	Argentina         InternationalWireRoutingInfoCountrySpecificArgentina         `json:"argentina" api:"nullable"`
 	Australia         InternationalWireRoutingInfoCountrySpecificAustralia         `json:"australia" api:"nullable"`
 	Brazil            InternationalWireRoutingInfoCountrySpecificBrazil            `json:"brazil" api:"nullable"`
 	Canada            InternationalWireRoutingInfoCountrySpecificCanada            `json:"canada" api:"nullable"`
@@ -438,14 +441,18 @@ type InternationalWireRoutingInfoCountrySpecific struct {
 	DominicanRepublic InternationalWireRoutingInfoCountrySpecificDominicanRepublic `json:"dominicanRepublic" api:"nullable"`
 	Honduras          InternationalWireRoutingInfoCountrySpecificHonduras          `json:"honduras" api:"nullable"`
 	India             InternationalWireRoutingInfoCountrySpecificIndia             `json:"india" api:"nullable"`
-	Kazakhstan        InternationalWireRoutingInfoCountrySpecificKazakhstan        `json:"kazakhstan" api:"nullable"`
-	Pakistan          InternationalWireRoutingInfoCountrySpecificPakistan          `json:"pakistan" api:"nullable"`
-	Paraguay          InternationalWireRoutingInfoCountrySpecificParaguay          `json:"paraguay" api:"nullable"`
-	Philippines       InternationalWireRoutingInfoCountrySpecificPhilippines       `json:"philippines" api:"nullable"`
-	Russia            InternationalWireRoutingInfoCountrySpecificRussia            `json:"russia" api:"nullable"`
-	SouthAfrica       InternationalWireRoutingInfoCountrySpecificSouthAfrica       `json:"southAfrica" api:"nullable"`
+	// Extra data for Indonesian recipients of international wires. Column requires it
+	// for IDR transfers to banks in Indonesia.
+	Indonesia   InternationalWireRoutingInfoCountrySpecificIndonesia   `json:"indonesia" api:"nullable"`
+	Kazakhstan  InternationalWireRoutingInfoCountrySpecificKazakhstan  `json:"kazakhstan" api:"nullable"`
+	Pakistan    InternationalWireRoutingInfoCountrySpecificPakistan    `json:"pakistan" api:"nullable"`
+	Paraguay    InternationalWireRoutingInfoCountrySpecificParaguay    `json:"paraguay" api:"nullable"`
+	Philippines InternationalWireRoutingInfoCountrySpecificPhilippines `json:"philippines" api:"nullable"`
+	Russia      InternationalWireRoutingInfoCountrySpecificRussia      `json:"russia" api:"nullable"`
+	SouthAfrica InternationalWireRoutingInfoCountrySpecificSouthAfrica `json:"southAfrica" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
+		Argentina         respjson.Field
 		Australia         respjson.Field
 		Brazil            respjson.Field
 		Canada            respjson.Field
@@ -454,6 +461,7 @@ type InternationalWireRoutingInfoCountrySpecific struct {
 		DominicanRepublic respjson.Field
 		Honduras          respjson.Field
 		India             respjson.Field
+		Indonesia         respjson.Field
 		Kazakhstan        respjson.Field
 		Pakistan          respjson.Field
 		Paraguay          respjson.Field
@@ -468,6 +476,25 @@ type InternationalWireRoutingInfoCountrySpecific struct {
 // Returns the unmodified JSON received from the API
 func (r InternationalWireRoutingInfoCountrySpecific) RawJSON() string { return r.JSON.raw }
 func (r *InternationalWireRoutingInfoCountrySpecific) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// Extra data for Argentine recipients of international wires. Column requires it
+// for ARS transfers to banks in Argentina.
+type InternationalWireRoutingInfoCountrySpecificArgentina struct {
+	// The 11-digit CUIL of an individual recipient, or CUIT of a business recipient.
+	LegalID string `json:"legalId" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		LegalID     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r InternationalWireRoutingInfoCountrySpecificArgentina) RawJSON() string { return r.JSON.raw }
+func (r *InternationalWireRoutingInfoCountrySpecificArgentina) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -606,6 +633,25 @@ type InternationalWireRoutingInfoCountrySpecificIndia struct {
 // Returns the unmodified JSON received from the API
 func (r InternationalWireRoutingInfoCountrySpecificIndia) RawJSON() string { return r.JSON.raw }
 func (r *InternationalWireRoutingInfoCountrySpecificIndia) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// Extra data for Indonesian recipients of international wires. Column requires it
+// for IDR transfers to banks in Indonesia.
+type InternationalWireRoutingInfoCountrySpecificIndonesia struct {
+	// The recipient bank's 3-digit bank code followed by its 4-digit branch code.
+	BankCode string `json:"bankCode" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		BankCode    respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r InternationalWireRoutingInfoCountrySpecificIndonesia) RawJSON() string { return r.JSON.raw }
+func (r *InternationalWireRoutingInfoCountrySpecificIndonesia) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 

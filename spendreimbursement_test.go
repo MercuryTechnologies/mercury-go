@@ -122,11 +122,12 @@ func TestSpendReimbursementApproveWithOptionalParams(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithAPIKey("My API Key"),
 	)
-	err := client.Spend.Reimbursements.Approve(
+	_, err := client.Spend.Reimbursements.Approve(
 		context.TODO(),
 		"182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 		mercury.SpendReimbursementApproveParams{
-			IdempotencyKey: mercury.String("Idempotency-Key"),
+			RequireApproval: mercury.Bool(true),
+			IdempotencyKey:  mercury.String("Idempotency-Key"),
 		},
 	)
 	if err != nil {

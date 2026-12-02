@@ -107,31 +107,39 @@ func (r *SpendReimbursementService) ListAutoPaging(ctx context.Context, query Sp
 	return pagination.NewCursorIDReimbursementsAutoPager(r.List(ctx, query, opts...))
 }
 
-// Approve a submitted reimbursement. The token's user needs the "Reimbursement
-// approval and submission" or "Policy management and approval" permission, and
-// access to the organization's reimbursement account. The token needs the
+// Approve a submitted reimbursement. Denied, canceled, and paid-outside-Mercury
+// reimbursements can’t be approved. The token’s user needs the “Reimbursement
+// approval and submission” or “Policy management and approval” permission, and
+// access to the organization’s reimbursement account. The token needs the
 // `reimbursements:manage` scope or Read and Write access. Self-approval works only
 // when the organization allows it or has only one admin.
 //
 // Approved reimbursements pay out in a batch each weekday at 1:49 PM Eastern. A
-// payout waits for a later batch when the reimbursement account can't cover it or
+// payout waits for a later batch when the reimbursement account can’t cover it or
 // the submitter has no verified payout account.
-func (r *SpendReimbursementService) Approve(ctx context.Context, reimbursementID string, body SpendReimbursementApproveParams, opts ...option.RequestOption) (err error) {
-	if !param.IsOmitted(body.IdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", body.IdempotencyKey.Value)))
+//
+// The body is optional. Send `{"requireApproval": true}` to get an approval
+// request instead of approving. A call from an MCP client always gets one. The
+// response is 202 with the approval request, including a `dashboardLink`, and the
+// reimbursement is approved only after a person confirms it in Mercury.
+func (r *SpendReimbursementService) Approve(ctx context.Context, reimbursementID string, params SpendReimbursementApproveParams, opts ...option.RequestOption) (res *SpendReimbursementApproveResponse, err error) {
+	if !param.IsOmitted(params.IdempotencyKey) {
+		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
 	}
 	opts = slices.Concat(r.options, opts)
-	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
 	if reimbursementID == "" {
 		err = errors.New("missing required reimbursementId parameter")
-		return err
+		return nil, err
 	}
 	path := fmt.Sprintf("spend/reimbursements/%s/approve", reimbursementID)
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, nil, nil, opts...)
-	return err
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
+	return res, err
 }
 
-// Cancel a reimbursement that is still in review.
+// Cancel a reimbursement. The submitter can cancel it while it’s in review, or
+// after approval until its payout starts. Denied reimbursements, reimbursements
+// marked paid outside Mercury, and reimbursements whose payout failed and can’t be
+// retried can’t be canceled.
 func (r *SpendReimbursementService) Cancel(ctx context.Context, reimbursementID string, body SpendReimbursementCancelParams, opts ...option.RequestOption) (err error) {
 	if !param.IsOmitted(body.IdempotencyKey) {
 		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", body.IdempotencyKey.Value)))
@@ -186,8 +194,8 @@ func (r *SpendReimbursementService) Get(ctx context.Context, reimbursementID str
 // payroll. Mercury won’t pay the reimbursement, and its payment status reads as
 // paidOutsideMercury. Denied or canceled reimbursements, and ones with a Mercury
 // payment in progress or completed, can’t be marked. The optional note is recorded
-// as a reviewer comment. Approving or denying the reimbursement afterwards undoes
-// the mark.
+// as a reviewer comment. Use the unmark-paid endpoint to undo the mark and return
+// the reimbursement to pending review.
 func (r *SpendReimbursementService) MarkPaid(ctx context.Context, reimbursementID string, params SpendReimbursementMarkPaidParams, opts ...option.RequestOption) (err error) {
 	if !param.IsOmitted(params.IdempotencyKey) {
 		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
@@ -408,6 +416,142 @@ const (
 	ReimbursementReviewStatusCanceled         ReimbursementReviewStatus = "canceled"
 )
 
+// An action that waits for a person's approval before Mercury runs it.
+type SpendReimbursementApproveResponse struct {
+	// ID for the approval request
+	ID string `json:"id" api:"required" format:"uuid"`
+	// The action an approval request runs once approved, such as createRecipient.
+	// Mercury can add new values. Clients must accept unknown values.
+	//
+	// Any of "createRecipient", "approveReimbursement".
+	ActionType SpendReimbursementApproveResponseActionType `json:"actionType" api:"required"`
+	// A link to the page in the Mercury app where the request can be approved or
+	// rejected.
+	DashboardLink string `json:"dashboardLink" api:"required"`
+	// Who must approve the request, as decided when it was submitted.
+	//
+	// Any of "requesterOrAdmin", "requester", "oneAdmin", "twoAdmins".
+	Requirement SpendReimbursementApproveResponseRequirement `json:"requirement" api:"required"`
+	// The kind of resource an approval request's action creates or acts on, such as
+	// recipient. Mercury can add new values. Clients must accept unknown values.
+	//
+	// Any of "recipient", "reimbursement".
+	ResourceType SpendReimbursementApproveResponseResourceType `json:"resourceType" api:"required"`
+	// Where the request stands.
+	//
+	// Any of "pending", "approved", "completed", "failed", "rejected", "cancelled".
+	Status SpendReimbursementApproveResponseStatus `json:"status" api:"required"`
+	// Why an approved request's action failed.
+	Failure SpendReimbursementApproveResponseFailure `json:"failure" api:"nullable"`
+	// The action's input as submitted, in the shape of the action's own create request
+	// body.
+	Input any `json:"input" api:"nullable"`
+	// What an approved request's action produced once it completed.
+	Result SpendReimbursementApproveResponseResult `json:"result" api:"nullable"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ID            respjson.Field
+		ActionType    respjson.Field
+		DashboardLink respjson.Field
+		Requirement   respjson.Field
+		ResourceType  respjson.Field
+		Status        respjson.Field
+		Failure       respjson.Field
+		Input         respjson.Field
+		Result        respjson.Field
+		ExtraFields   map[string]respjson.Field
+		raw           string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r SpendReimbursementApproveResponse) RawJSON() string { return r.JSON.raw }
+func (r *SpendReimbursementApproveResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// The action an approval request runs once approved, such as createRecipient.
+// Mercury can add new values. Clients must accept unknown values.
+type SpendReimbursementApproveResponseActionType string
+
+const (
+	SpendReimbursementApproveResponseActionTypeCreateRecipient      SpendReimbursementApproveResponseActionType = "createRecipient"
+	SpendReimbursementApproveResponseActionTypeApproveReimbursement SpendReimbursementApproveResponseActionType = "approveReimbursement"
+)
+
+// Who must approve the request, as decided when it was submitted.
+type SpendReimbursementApproveResponseRequirement string
+
+const (
+	SpendReimbursementApproveResponseRequirementRequesterOrAdmin SpendReimbursementApproveResponseRequirement = "requesterOrAdmin"
+	SpendReimbursementApproveResponseRequirementRequester        SpendReimbursementApproveResponseRequirement = "requester"
+	SpendReimbursementApproveResponseRequirementOneAdmin         SpendReimbursementApproveResponseRequirement = "oneAdmin"
+	SpendReimbursementApproveResponseRequirementTwoAdmins        SpendReimbursementApproveResponseRequirement = "twoAdmins"
+)
+
+// The kind of resource an approval request's action creates or acts on, such as
+// recipient. Mercury can add new values. Clients must accept unknown values.
+type SpendReimbursementApproveResponseResourceType string
+
+const (
+	SpendReimbursementApproveResponseResourceTypeRecipient     SpendReimbursementApproveResponseResourceType = "recipient"
+	SpendReimbursementApproveResponseResourceTypeReimbursement SpendReimbursementApproveResponseResourceType = "reimbursement"
+)
+
+// Where the request stands.
+type SpendReimbursementApproveResponseStatus string
+
+const (
+	SpendReimbursementApproveResponseStatusPending   SpendReimbursementApproveResponseStatus = "pending"
+	SpendReimbursementApproveResponseStatusApproved  SpendReimbursementApproveResponseStatus = "approved"
+	SpendReimbursementApproveResponseStatusCompleted SpendReimbursementApproveResponseStatus = "completed"
+	SpendReimbursementApproveResponseStatusFailed    SpendReimbursementApproveResponseStatus = "failed"
+	SpendReimbursementApproveResponseStatusRejected  SpendReimbursementApproveResponseStatus = "rejected"
+	SpendReimbursementApproveResponseStatusCancelled SpendReimbursementApproveResponseStatus = "cancelled"
+)
+
+// Why an approved request's action failed.
+type SpendReimbursementApproveResponseFailure struct {
+	// What kind of failure stopped the action.
+	//
+	// Any of "validationFailed", "executionFailed".
+	Code string `json:"code" api:"required"`
+	// Why the action failed, in words. Present only for actions that share their
+	// failure reasons.
+	Message string `json:"message" api:"nullable"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Code        respjson.Field
+		Message     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r SpendReimbursementApproveResponseFailure) RawJSON() string { return r.JSON.raw }
+func (r *SpendReimbursementApproveResponseFailure) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// What an approved request's action produced once it completed.
+type SpendReimbursementApproveResponseResult struct {
+	// The id of the resource the action created, of the request's @resourceType@.
+	ResourceID string `json:"resourceId" api:"required" format:"uuid"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ResourceID  respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r SpendReimbursementApproveResponseResult) RawJSON() string { return r.JSON.raw }
+func (r *SpendReimbursementApproveResponseResult) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 type SpendReimbursementNewParams struct {
 	// The positive amount spent.
 	Amount float64 `json:"amount" api:"required"`
@@ -496,8 +640,19 @@ const (
 )
 
 type SpendReimbursementApproveParams struct {
-	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
+	// Return an approval request that a person confirms in Mercury, instead of
+	// approving.
+	RequireApproval param.Opt[bool]   `json:"requireApproval,omitzero"`
+	IdempotencyKey  param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
 	paramObj
+}
+
+func (r SpendReimbursementApproveParams) MarshalJSON() (data []byte, err error) {
+	type shadow SpendReimbursementApproveParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *SpendReimbursementApproveParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
 }
 
 type SpendReimbursementCancelParams struct {

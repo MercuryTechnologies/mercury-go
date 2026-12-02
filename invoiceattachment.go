@@ -51,7 +51,9 @@ func (r *InvoiceAttachmentService) List(ctx context.Context, invoiceID string, o
 	return res, err
 }
 
-// Retrieve attachment details including download URL
+// Retrieve an invoice (accounts receivable) attachment by ID, including a download
+// URL. Only works for attachments uploaded to invoices; it does not return
+// transaction, recipient, or bill attachments.
 func (r *InvoiceAttachmentService) Get(ctx context.Context, attachmentID string, opts ...option.RequestOption) (res *Attachment, err error) {
 	opts = slices.Concat(r.options, opts)
 	if attachmentID == "" {
