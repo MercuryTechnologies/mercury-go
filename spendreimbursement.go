@@ -75,11 +75,12 @@ func (r *SpendReimbursementService) Update(ctx context.Context, reimbursementID 
 }
 
 // Retrieve a paginated list of reimbursements for the organization ordered by
-// creation time, ascending (oldest first) by default. Each reimbursement includes
-// its attachments, with an id, a file name, and a presigned download URL. The URL
-// expires after 24 hours. Request the reimbursement again for a new URL. Supports
-// cursor-based pagination with limit, order, start_at, start_after, and end_before
-// query parameters.
+// creation time, ascending (oldest first) by default. Members without permission
+// to view all of the organization's expenses only see reimbursements they
+// submitted. Each reimbursement includes its attachments, with an id, a file name,
+// and a presigned download URL. The URL expires after 24 hours. Request the
+// reimbursement again for a new URL. Supports cursor-based pagination with limit,
+// order, start_at, start_after, and end_before query parameters.
 func (r *SpendReimbursementService) List(ctx context.Context, query SpendReimbursementListParams, opts ...option.RequestOption) (res *pagination.CursorIDReimbursements[ReimbursementListItem], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -98,11 +99,12 @@ func (r *SpendReimbursementService) List(ctx context.Context, query SpendReimbur
 }
 
 // Retrieve a paginated list of reimbursements for the organization ordered by
-// creation time, ascending (oldest first) by default. Each reimbursement includes
-// its attachments, with an id, a file name, and a presigned download URL. The URL
-// expires after 24 hours. Request the reimbursement again for a new URL. Supports
-// cursor-based pagination with limit, order, start_at, start_after, and end_before
-// query parameters.
+// creation time, ascending (oldest first) by default. Members without permission
+// to view all of the organization's expenses only see reimbursements they
+// submitted. Each reimbursement includes its attachments, with an id, a file name,
+// and a presigned download URL. The URL expires after 24 hours. Request the
+// reimbursement again for a new URL. Supports cursor-based pagination with limit,
+// order, start_at, start_after, and end_before query parameters.
 func (r *SpendReimbursementService) ListAutoPaging(ctx context.Context, query SpendReimbursementListParams, opts ...option.RequestOption) *pagination.CursorIDReimbursementsAutoPager[ReimbursementListItem] {
 	return pagination.NewCursorIDReimbursementsAutoPager(r.List(ctx, query, opts...))
 }
@@ -176,9 +178,10 @@ func (r *SpendReimbursementService) Deny(ctx context.Context, reimbursementID st
 }
 
 // Retrieve details of a specific reimbursement by its id, including its review and
-// payment status. Attachments include an id, a file name, and a presigned download
-// URL. The URL expires after 24 hours. Request the reimbursement again for a new
-// URL.
+// payment status. Members without permission to view all of the organization's
+// expenses can only retrieve reimbursements they submitted. Attachments include an
+// id, a file name, and a presigned download URL. The URL expires after 24 hours.
+// Request the reimbursement again for a new URL.
 func (r *SpendReimbursementService) Get(ctx context.Context, reimbursementID string, opts ...option.RequestOption) (res *Reimbursement, err error) {
 	opts = slices.Concat(r.options, opts)
 	if reimbursementID == "" {
