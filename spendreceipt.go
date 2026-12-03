@@ -134,6 +134,8 @@ type Receipt struct {
 	//
 	// Any of "fileNotSupported", "fileTooSmall", "fileTooLarge", "unexpected".
 	FailureReason ReceiptFailureReason `json:"failureReason" api:"nullable"`
+	// ID for the attachment.
+	MatchedAttachmentID string `json:"matchedAttachmentId" api:"nullable" format:"uuid"`
 	// ID for this transaction
 	MatchedTransactionID string `json:"matchedTransactionId" api:"nullable" format:"uuid"`
 	// When Mercury began processing the direct upload; absent until matching starts.
@@ -145,6 +147,7 @@ type Receipt struct {
 		FileName             respjson.Field
 		Status               respjson.Field
 		FailureReason        respjson.Field
+		MatchedAttachmentID  respjson.Field
 		MatchedTransactionID respjson.Field
 		UploadedAt           respjson.Field
 		ExtraFields          map[string]respjson.Field
