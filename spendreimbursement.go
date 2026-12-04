@@ -464,7 +464,8 @@ type SpendReimbursementApproveResponse struct {
 	ResourceType SpendReimbursementApproveResponseResourceType `json:"resourceType" api:"required"`
 	// Where the request stands.
 	//
-	// Any of "pending", "approved", "completed", "failed", "rejected", "cancelled".
+	// Any of "pending", "approved", "completed", "failed", "rejected", "cancelled",
+	// "expired".
 	Status SpendReimbursementApproveResponseStatus `json:"status" api:"required"`
 	// Why an approved request's action failed.
 	Failure SpendReimbursementApproveResponseFailure `json:"failure" api:"nullable"`
@@ -533,6 +534,7 @@ const (
 	SpendReimbursementApproveResponseStatusFailed    SpendReimbursementApproveResponseStatus = "failed"
 	SpendReimbursementApproveResponseStatusRejected  SpendReimbursementApproveResponseStatus = "rejected"
 	SpendReimbursementApproveResponseStatusCancelled SpendReimbursementApproveResponseStatus = "cancelled"
+	SpendReimbursementApproveResponseStatusExpired   SpendReimbursementApproveResponseStatus = "expired"
 )
 
 // Why an approved request's action failed.
