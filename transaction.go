@@ -56,8 +56,13 @@ func (r *TransactionService) Update(ctx context.Context, transactionID string, b
 	return res, err
 }
 
-// Retrieve a paginated list of all transactions across all accounts. Supports
-// advanced filtering by date ranges, status, categories, and cursor-based
+// Retrieve a paginated list of all transactions across all accounts: the bank
+// transactions (such as ACH transfers, wires, and check deposits) and card
+// transactions on the organization's checking, savings, and credit card accounts.
+// Each transaction includes its amount, status, created date (createdAt), posted
+// date (postedAt), and counterparty name (counterpartyName). This endpoint does
+// not need Books. For treasury account transactions, use getTreasuryTransactions.
+// Supports advanced filtering by date ranges, status, categories, and cursor-based
 // pagination.
 func (r *TransactionService) List(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) (res *pagination.CursorIDTransactions[Transaction], err error) {
 	var raw *http.Response
@@ -76,8 +81,13 @@ func (r *TransactionService) List(ctx context.Context, query TransactionListPara
 	return res, nil
 }
 
-// Retrieve a paginated list of all transactions across all accounts. Supports
-// advanced filtering by date ranges, status, categories, and cursor-based
+// Retrieve a paginated list of all transactions across all accounts: the bank
+// transactions (such as ACH transfers, wires, and check deposits) and card
+// transactions on the organization's checking, savings, and credit card accounts.
+// Each transaction includes its amount, status, created date (createdAt), posted
+// date (postedAt), and counterparty name (counterpartyName). This endpoint does
+// not need Books. For treasury account transactions, use getTreasuryTransactions.
+// Supports advanced filtering by date ranges, status, categories, and cursor-based
 // pagination.
 func (r *TransactionService) ListAutoPaging(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) *pagination.CursorIDTransactionsAutoPager[Transaction] {
 	return pagination.NewCursorIDTransactionsAutoPager(r.List(ctx, query, opts...))

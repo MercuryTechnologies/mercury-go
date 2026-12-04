@@ -40,8 +40,14 @@ func NewAccountService(opts ...option.RequestOption) (r AccountService) {
 	return
 }
 
-// Retrieve a paginated list of accounts. Supports cursor-based pagination with
-// limit, order, start_after, and end_before query parameters.
+// Retrieve a paginated list of the organization's Mercury bank accounts: its
+// checking and savings deposit accounts. Use this endpoint to get the
+// organization's bank and cash balances. Each account includes its current balance
+// (currentBalance), available balance (availableBalance), kind (checking or
+// savings), status, account number, and routing number. This endpoint does not
+// need Books. For treasury account balances, use getTreasury. For credit card
+// account balances, use listCredit. Supports cursor-based pagination with limit,
+// order, start_after, and end_before query parameters.
 func (r *AccountService) List(ctx context.Context, query AccountListParams, opts ...option.RequestOption) (res *pagination.CursorIDAccounts[Account], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -59,8 +65,14 @@ func (r *AccountService) List(ctx context.Context, query AccountListParams, opts
 	return res, nil
 }
 
-// Retrieve a paginated list of accounts. Supports cursor-based pagination with
-// limit, order, start_after, and end_before query parameters.
+// Retrieve a paginated list of the organization's Mercury bank accounts: its
+// checking and savings deposit accounts. Use this endpoint to get the
+// organization's bank and cash balances. Each account includes its current balance
+// (currentBalance), available balance (availableBalance), kind (checking or
+// savings), status, account number, and routing number. This endpoint does not
+// need Books. For treasury account balances, use getTreasury. For credit card
+// account balances, use listCredit. Supports cursor-based pagination with limit,
+// order, start_after, and end_before query parameters.
 func (r *AccountService) ListAutoPaging(ctx context.Context, query AccountListParams, opts ...option.RequestOption) *pagination.CursorIDAccountsAutoPager[Account] {
 	return pagination.NewCursorIDAccountsAutoPager(r.List(ctx, query, opts...))
 }

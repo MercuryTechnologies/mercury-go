@@ -42,8 +42,11 @@ func NewTreasuryService(opts ...option.RequestOption) (r TreasuryService) {
 }
 
 // Retrieve a paginated list of all treasury accounts associated with the
-// authenticated organization. Use cursor parameters (start_after, end_before) for
-// pagination.
+// authenticated organization. Each treasury account includes its current balance
+// (currentBalance), available balance (availableBalance), status, and monthly net
+// returns (netReturns) with dividend and fee details. This endpoint does not need
+// Books. For checking and savings account balances, use getAccounts. Use cursor
+// parameters (start_after, end_before) for pagination.
 func (r *TreasuryService) List(ctx context.Context, query TreasuryListParams, opts ...option.RequestOption) (res *pagination.CursorIDAccounts[TreasuryListResponse], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -62,8 +65,11 @@ func (r *TreasuryService) List(ctx context.Context, query TreasuryListParams, op
 }
 
 // Retrieve a paginated list of all treasury accounts associated with the
-// authenticated organization. Use cursor parameters (start_after, end_before) for
-// pagination.
+// authenticated organization. Each treasury account includes its current balance
+// (currentBalance), available balance (availableBalance), status, and monthly net
+// returns (netReturns) with dividend and fee details. This endpoint does not need
+// Books. For checking and savings account balances, use getAccounts. Use cursor
+// parameters (start_after, end_before) for pagination.
 func (r *TreasuryService) ListAutoPaging(ctx context.Context, query TreasuryListParams, opts ...option.RequestOption) *pagination.CursorIDAccountsAutoPager[TreasuryListResponse] {
 	return pagination.NewCursorIDAccountsAutoPager(r.List(ctx, query, opts...))
 }

@@ -40,7 +40,11 @@ func NewCreditService(opts ...option.RequestOption) (r CreditService) {
 	return
 }
 
-// Retrieve a list of all credit accounts for the organization.
+// Retrieve a list of all credit accounts for the organization: its Mercury IO
+// credit card accounts. Each credit account includes its current balance
+// (currentBalance), available balance (availableBalance), and status. This
+// endpoint does not need Books. For checking and savings account balances, use
+// getAccounts.
 func (r *CreditService) List(ctx context.Context, opts ...option.RequestOption) (res *CreditListResponse, err error) {
 	opts = slices.Concat(r.options, opts)
 	path := "credit"
