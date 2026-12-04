@@ -435,6 +435,24 @@ Methods:
 
 # Onboarding
 
+Params Types:
+
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#ApplicationType">ApplicationType</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#BeneficialOwnerParam">BeneficialOwnerParam</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#BusinessAddressParam">BusinessAddressParam</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#BusinessContactDetailsParam">BusinessContactDetailsParam</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#FormationDetailsParam">FormationDetailsParam</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#OnboardingDataAboutParam">OnboardingDataAboutParam</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#SubmitOnboardingDataParams">SubmitOnboardingDataParams</a>
+
+Response Types:
+
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#SubmitOnboardingDataResponse">SubmitOnboardingDataResponse</a>
+
+Methods:
+
+- <code title="post /agent/submit-onboarding-data">client.Onboarding.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#OnboardingService.Apply">Apply</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, body <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#OnboardingApplyParams">OnboardingApplyParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#SubmitOnboardingDataResponse">SubmitOnboardingDataResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
 # AutoTransferRules
 
 Response Types:

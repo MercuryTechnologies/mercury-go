@@ -49,7 +49,8 @@ type Client struct {
 	Recipients RecipientService
 	// Manage transactions
 	Transactions TransactionService
-	Onboarding   OnboardingService
+	// Endpoints for partner onboarding integration
+	Onboarding OnboardingService
 	// Retrieve auto-transfer rules
 	AutoTransferRules AutoTransferRuleService
 	// Retrieve Invest accounts and their activity
