@@ -60,11 +60,14 @@ type TransactionAttachment struct {
 	AttachmentType TransactionAttachmentAttachmentType `json:"attachmentType" api:"required"`
 	FileName       string                              `json:"fileName" api:"required"`
 	URL            string                              `json:"url" api:"required"`
+	// ID for the attachment.
+	ID string `json:"id" api:"nullable" format:"uuid"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		AttachmentType respjson.Field
 		FileName       respjson.Field
 		URL            respjson.Field
+		ID             respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`
