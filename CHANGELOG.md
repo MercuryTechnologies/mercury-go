@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.17.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.16.1...v0.17.0) (2026-12-07)
+
+
+### Features
+
+* **stainless:** add spend.reimbursements.unmark_paid ([5f05186](https://github.com/MercuryTechnologies/mercury-go/commit/5f05186241f120f3ea7c09df8011b3ff52d88c3a))
+
+
+### Bug Fixes
+
+* **stainless:** restore onboarding.apply endpoint and add tracking repair ([57d933b](https://github.com/MercuryTechnologies/mercury-go/commit/57d933b1dffb5b41a58a94565176b401920f69f8))
+
+
+### Chores
+
+* sync specs from MWB@v2026.12.03.85756+0214441 ([5985b22](https://github.com/MercuryTechnologies/mercury-go/commit/5985b225d9f721706bb621266280a4a56cf96543))
+* sync specs from MWB@v2026.12.03.85778+54b7209 ([eb906ca](https://github.com/MercuryTechnologies/mercury-go/commit/eb906ca28baaac4da8372317b247576d56b3b430))
+* sync specs from MWB@v2026.12.03.85987+12cd6a3 ([3787c90](https://github.com/MercuryTechnologies/mercury-go/commit/3787c90c8f9a257cb2574bc754cba6d41f223aec))
+* sync specs from MWB@v2026.12.04.86084+2bfc481 ([978cb72](https://github.com/MercuryTechnologies/mercury-go/commit/978cb72917255f280028fa76c18193b79e117a73))
+* sync specs from MWB@v2026.12.04.86214+8bad768 ([47af0c6](https://github.com/MercuryTechnologies/mercury-go/commit/47af0c653c44cea295ad123d4a0a7cc7368127dc))
+
 ## [0.16.1](https://github.com/MercuryTechnologies/mercury-go/compare/v0.16.0...v0.16.1) (2026-11-17)
 
 
