@@ -189,11 +189,21 @@ type Invoice struct {
 	// routing number for the destination account or use virtual account numbers
 	// instead.
 	UseRealAccountNumber bool `json:"useRealAccountNumber" api:"required"`
+	// The amount adjusted off the invoice, in USD. Currently always 0. Null when the
+	// invoice's currencyCode isn't USD.
+	Adjustments float64 `json:"adjustments" api:"nullable"`
+	// The amount paid toward the invoice, in USD. Never more than the invoice amount.
+	// Null when the invoice's currencyCode isn't USD.
+	AmountPaid float64 `json:"amountPaid" api:"nullable"`
 	// The time when the invoice was canceled.
 	CanceledAt string `json:"canceledAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
 	// Internal note for the invoice, visible by users in the mercury organization but
 	// not visible to payers.
 	InternalNote string `json:"internalNote" api:"nullable"`
+	// The amount still owed on the invoice, in the invoice's currency (see
+	// currencyCode). Never less than 0, even if the invoice is overpaid. Currently
+	// null when currencyCode isn't USD.
+	OutstandingBalance float64 `json:"outstandingBalance" api:"nullable"`
 	// Memo for the payer of the invoice.
 	PayerMemo string `json:"payerMemo" api:"nullable"`
 	// Purchase order number for the invoice if applicable.
@@ -223,8 +233,11 @@ type Invoice struct {
 		Status                 respjson.Field
 		UpdatedAt              respjson.Field
 		UseRealAccountNumber   respjson.Field
+		Adjustments            respjson.Field
+		AmountPaid             respjson.Field
 		CanceledAt             respjson.Field
 		InternalNote           respjson.Field
+		OutstandingBalance     respjson.Field
 		PayerMemo              respjson.Field
 		PoNumber               respjson.Field
 		ServicePeriodEndDate   respjson.Field
@@ -360,11 +373,21 @@ type InvoiceListResponse struct {
 	// routing number for the destination account or use virtual account numbers
 	// instead.
 	UseRealAccountNumber bool `json:"useRealAccountNumber" api:"required"`
+	// The amount adjusted off the invoice, in USD. Currently always 0. Null when the
+	// invoice's currencyCode isn't USD.
+	Adjustments float64 `json:"adjustments" api:"nullable"`
+	// The amount paid toward the invoice, in USD. Never more than the invoice amount.
+	// Null when the invoice's currencyCode isn't USD.
+	AmountPaid float64 `json:"amountPaid" api:"nullable"`
 	// The time when the invoice was canceled.
 	CanceledAt string `json:"canceledAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
 	// Internal note for the invoice, visible by users in the mercury organization but
 	// not visible to payers.
 	InternalNote string `json:"internalNote" api:"nullable"`
+	// The amount still owed on the invoice, in the invoice's currency (see
+	// currencyCode). Never less than 0, even if the invoice is overpaid. Currently
+	// null when currencyCode isn't USD.
+	OutstandingBalance float64 `json:"outstandingBalance" api:"nullable"`
 	// Memo for the payer of the invoice.
 	PayerMemo string `json:"payerMemo" api:"nullable"`
 	// Purchase order number for the invoice if applicable.
@@ -387,8 +410,11 @@ type InvoiceListResponse struct {
 		Status               respjson.Field
 		UpdatedAt            respjson.Field
 		UseRealAccountNumber respjson.Field
+		Adjustments          respjson.Field
+		AmountPaid           respjson.Field
 		CanceledAt           respjson.Field
 		InternalNote         respjson.Field
+		OutstandingBalance   respjson.Field
 		PayerMemo            respjson.Field
 		PoNumber             respjson.Field
 		ExtraFields          map[string]respjson.Field
