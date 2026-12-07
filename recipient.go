@@ -47,7 +47,8 @@ func NewRecipientService(opts ...option.RequestOption) (r RecipientService) {
 	return
 }
 
-// Create a new recipient for making payments
+// Create a new recipient for making payments. Returns 200 with the recipient, or
+// 202 with a pending approval request when the call needs approval.
 func (r *RecipientService) New(ctx context.Context, body RecipientNewParams, opts ...option.RequestOption) (res *Recipient, err error) {
 	opts = slices.Concat(r.options, opts)
 	path := "recipients"
@@ -929,6 +930,11 @@ type RecipientNewParams struct {
 	// Contact email address of the recipient
 	ContactEmail param.Opt[string] `json:"contactEmail,omitzero"`
 	Nickname     param.Opt[string] `json:"nickname,omitzero"`
+	// Set to true to submit the recipient for approval instead of creating it. A call
+	// is also submitted for approval when the credential only has the
+	// recipients:request scope or your organization requires approval for this
+	// connection. Mercury creates the recipient once the request is approved.
+	RequireApproval param.Opt[bool] `json:"requireApproval,omitzero"`
 	// Deprecated. Use checkInfo instead.
 	Address AddressDataParam `json:"address,omitzero"`
 	// Information needed to send a physical check.

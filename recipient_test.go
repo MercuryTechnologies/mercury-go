@@ -85,6 +85,7 @@ func TestRecipientNewWithOptionalParams(t *testing.T) {
 			},
 			RoutingNumber: "routingNumber",
 		},
+		RequireApproval: mercury.Bool(true),
 	})
 	if err != nil {
 		var apierr *mercury.Error
