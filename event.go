@@ -96,7 +96,7 @@ type Event struct {
 	// The type of resource that was affected (e.g., transaction, account)
 	//
 	// Any of "transaction", "checkingAccount", "savingsAccount", "treasuryAccount",
-	// "investmentAccount", "creditAccount".
+	// "investmentAccount", "creditAccount", "approvalRequest".
 	ResourceType EventResourceType `json:"resourceType" api:"required"`
 	// Version number of the resource after this change
 	ResourceVersion int64 `json:"resourceVersion" api:"required"`
@@ -144,6 +144,7 @@ const (
 	EventResourceTypeTreasuryAccount   EventResourceType = "treasuryAccount"
 	EventResourceTypeInvestmentAccount EventResourceType = "investmentAccount"
 	EventResourceTypeCreditAccount     EventResourceType = "creditAccount"
+	EventResourceTypeApprovalRequest   EventResourceType = "approvalRequest"
 )
 
 type EventListParams struct {
@@ -164,7 +165,7 @@ type EventListParams struct {
 	// Any of "asc", "desc".
 	Order EventListParamsOrder `query:"order,omitzero" json:"-"`
 	// Any of "transaction", "checkingAccount", "savingsAccount", "treasuryAccount",
-	// "investmentAccount", "creditAccount".
+	// "investmentAccount", "creditAccount", "approvalRequest".
 	ResourceType EventListParamsResourceType `query:"resourceType,omitzero" json:"-"`
 	paramObj
 }
@@ -194,4 +195,5 @@ const (
 	EventListParamsResourceTypeTreasuryAccount   EventListParamsResourceType = "treasuryAccount"
 	EventListParamsResourceTypeInvestmentAccount EventListParamsResourceType = "investmentAccount"
 	EventListParamsResourceTypeCreditAccount     EventListParamsResourceType = "creditAccount"
+	EventListParamsResourceTypeApprovalRequest   EventListParamsResourceType = "approvalRequest"
 )

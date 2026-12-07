@@ -231,6 +231,8 @@ const (
 	WebhookEventTypeTreasuryAccountBalanceUpdated   WebhookEventType = "treasuryAccount.balance.updated"
 	WebhookEventTypeInvestmentAccountBalanceUpdated WebhookEventType = "investmentAccount.balance.updated"
 	WebhookEventTypeCreditAccountBalanceUpdated     WebhookEventType = "creditAccount.balance.updated"
+	WebhookEventTypeApprovalRequestCreated          WebhookEventType = "approvalRequest.created"
+	WebhookEventTypeApprovalRequestUpdated          WebhookEventType = "approvalRequest.updated"
 )
 
 type WebhookNewParams struct {
@@ -332,7 +334,8 @@ type WebhookVerifyParams struct {
 	// Any of "transaction.created", "transaction.updated",
 	// "checkingAccount.balance.updated", "savingsAccount.balance.updated",
 	// "treasuryAccount.balance.updated", "investmentAccount.balance.updated",
-	// "creditAccount.balance.updated".
+	// "creditAccount.balance.updated", "approvalRequest.created",
+	// "approvalRequest.updated".
 	EventType WebhookEventType `json:"eventType,omitzero"`
 	paramObj
 }
