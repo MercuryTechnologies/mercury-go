@@ -147,20 +147,29 @@ type GlAllocation struct {
 	Amount float64 `json:"amount" api:"required"`
 	// The name of the GL code from the connected accounting integration
 	GlCodeName string `json:"glCodeName" api:"required"`
+	// ID for the class
+	ClassID string `json:"classId" api:"nullable" format:"uuid"`
 	// The name of the class from the connected accounting integration, if assigned
 	ClassName string `json:"className" api:"nullable"`
+	// ID for the department
+	DepartmentID string `json:"departmentId" api:"nullable" format:"uuid"`
 	// The name of the department from the connected accounting integration, if
 	// assigned
 	DepartmentName string `json:"departmentName" api:"nullable"`
 	// Optional user-provided description for this allocation
 	Description string `json:"description" api:"nullable"`
+	// ID for the accounting organization GL code
+	GlCodeID string `json:"glCodeId" api:"nullable" format:"uuid"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Amount         respjson.Field
 		GlCodeName     respjson.Field
+		ClassID        respjson.Field
 		ClassName      respjson.Field
+		DepartmentID   respjson.Field
 		DepartmentName respjson.Field
 		Description    respjson.Field
+		GlCodeID       respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`
@@ -354,6 +363,11 @@ type Transaction struct {
 	// codes assigned via Mercury auto-categorization rules. Preserved for backwards
 	// compatibility.
 	GeneralLedgerCodeName string `json:"generalLedgerCodeName" api:"nullable"`
+	// How the GL code was applied. Null when the transaction has no GL code, and
+	// unless the caller can read accounting fields.
+	//
+	// Any of "manual", "userRule", "mercurySuggestion".
+	GlCodeSource TransactionGlCodeSource `json:"glCodeSource" api:"nullable"`
 	// Merchant information for card transactions
 	Merchant MerchantData `json:"merchant" api:"nullable"`
 	// Any of "Other", "Advertising", "Airlines", "AlcoholAndBars",
@@ -403,6 +417,7 @@ type Transaction struct {
 		FailedAt                   respjson.Field
 		FeeID                      respjson.Field
 		GeneralLedgerCodeName      respjson.Field
+		GlCodeSource               respjson.Field
 		Merchant                   respjson.Field
 		MercuryCategory            respjson.Field
 		Note                       respjson.Field
@@ -439,6 +454,18 @@ type TransactionAccountingStatus struct {
 	// When the transaction was excluded from accounting sync. Null if it is not
 	// excluded.
 	ExcludedAt string `json:"excludedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
+	// What the Accounting page says is missing before the transaction can be marked
+	// ready. Null unless the caller can read accounting fields. An empty list does not
+	// mean the transaction can be marked ready. The check only runs for a row that can
+	// still be coded.
+	//
+	// Any of "missingGlCode", "inactiveGlCode", "missingCounterparty".
+	MarkReadyBlockers []string `json:"markReadyBlockers" api:"nullable"`
+	// True when a missing GL account mapping on the Mercury account stops this
+	// transaction from being coded. False for rows that are already synced, excluded,
+	// or not categorizable, even on an unmapped account. Null unless the caller can
+	// read accounting fields.
+	MissingGlAccountMapping bool `json:"missingGlAccountMapping" api:"nullable"`
 	// When the transaction was last marked as reviewed. Null if it has not been
 	// reviewed.
 	ReviewedAt string `json:"reviewedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
@@ -451,14 +478,16 @@ type TransactionAccountingStatus struct {
 	SyncStartedAt string `json:"syncStartedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Status        respjson.Field
-		ErroredAt     respjson.Field
-		ExcludedAt    respjson.Field
-		ReviewedAt    respjson.Field
-		SyncedAt      respjson.Field
-		SyncStartedAt respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		Status                  respjson.Field
+		ErroredAt               respjson.Field
+		ExcludedAt              respjson.Field
+		MarkReadyBlockers       respjson.Field
+		MissingGlAccountMapping respjson.Field
+		ReviewedAt              respjson.Field
+		SyncedAt                respjson.Field
+		SyncStartedAt           respjson.Field
+		ExtraFields             map[string]respjson.Field
+		raw                     string
 	} `json:"-"`
 }
 
@@ -467,6 +496,16 @@ func (r TransactionAccountingStatus) RawJSON() string { return r.JSON.raw }
 func (r *TransactionAccountingStatus) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// How the GL code was applied. Null when the transaction has no GL code, and
+// unless the caller can read accounting fields.
+type TransactionGlCodeSource string
+
+const (
+	TransactionGlCodeSourceManual            TransactionGlCodeSource = "manual"
+	TransactionGlCodeSourceUserRule          TransactionGlCodeSource = "userRule"
+	TransactionGlCodeSourceMercurySuggestion TransactionGlCodeSource = "mercurySuggestion"
+)
 
 type TransactionMethodData struct {
 	Address                      AddressData                         `json:"address" api:"nullable"`
