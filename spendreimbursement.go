@@ -448,7 +448,7 @@ type SpendReimbursementApproveResponse struct {
 	// The action an approval request runs once approved, such as createRecipient.
 	// Mercury can add new values. Clients must accept unknown values.
 	//
-	// Any of "createRecipient", "approveReimbursement".
+	// Any of "createRecipient", "approveReimbursement", "deleteRecipient".
 	ActionType SpendReimbursementApproveResponseActionType `json:"actionType" api:"required"`
 	// A link to the page in the Mercury app where the request can be approved or
 	// rejected.
@@ -503,6 +503,7 @@ type SpendReimbursementApproveResponseActionType string
 const (
 	SpendReimbursementApproveResponseActionTypeCreateRecipient      SpendReimbursementApproveResponseActionType = "createRecipient"
 	SpendReimbursementApproveResponseActionTypeApproveReimbursement SpendReimbursementApproveResponseActionType = "approveReimbursement"
+	SpendReimbursementApproveResponseActionTypeDeleteRecipient      SpendReimbursementApproveResponseActionType = "deleteRecipient"
 )
 
 // Who must approve the request, as decided when it was submitted.
