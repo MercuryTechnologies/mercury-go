@@ -448,9 +448,22 @@ type TransactionAccountingStatus struct {
 	//
 	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded".
 	Status string `json:"status" api:"required"`
+	// Where the sync failure came from. platform means the accounting platform
+	// rejected it, rutter means the sync provider reported it, mercury means an
+	// internal error, and unknown means it was not classified. Null unless the status
+	// is errored and the caller can read accounting fields.
+	//
+	// Any of "platform", "rutter", "mercury", "unknown".
+	ErrorCategory string `json:"errorCategory" api:"nullable"`
 	// When the sync of the transaction to the accounting integration failed. Null if
 	// it has not failed.
 	ErroredAt string `json:"erroredAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
+	// Why the sync failed, in the same words the Accounting page shows when you hover
+	// the error. A platform error uses the platform's message. Every other failure
+	// uses a generic unexpected-error sentence, and the stored provider message stays
+	// off. Null unless the status is errored and the caller can read accounting
+	// fields.
+	ErrorMessage string `json:"errorMessage" api:"nullable"`
 	// When the transaction was excluded from accounting sync. Null if it is not
 	// excluded.
 	ExcludedAt string `json:"excludedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
@@ -479,7 +492,9 @@ type TransactionAccountingStatus struct {
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Status                  respjson.Field
+		ErrorCategory           respjson.Field
 		ErroredAt               respjson.Field
+		ErrorMessage            respjson.Field
 		ExcludedAt              respjson.Field
 		MarkReadyBlockers       respjson.Field
 		MissingGlAccountMapping respjson.Field

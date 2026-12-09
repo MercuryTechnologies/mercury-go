@@ -247,15 +247,15 @@ type Reimbursement struct {
 	DatePaidFor time.Time                 `json:"datePaidFor" api:"required" format:"date"`
 	// Payout state, separate from review.
 	//
-	//   - `pending`: no payout in progress. The reimbursement isn't approved yet, or
-	//     it's approved and waiting for a payout batch. A canceled payout, or one
-	//     Mercury retries automatically, also returns to `pending`.
-	//   - `initiated`: the payout is in progress.
-	//   - `paid`: the payout completed.
-	//   - `failed`: the payout failed. Mercury retries in a later batch once the
-	//     submitter fixes their payout account, unless they've left the organization.
-	//   - `paidOutsideMercury`: an approver recorded that the submitter was paid outside
-	//     Mercury, so Mercury won't pay it. Its review status is `approved`.
+	// - `pending`: no payout in progress. The reimbursement isn't approved yet, or
+	//   it's approved and waiting for a payout batch. A canceled payout, or one
+	//   Mercury retries automatically, also returns to `pending`.
+	// - `initiated`: the payout is in progress.
+	// - `paid`: the payout completed.
+	// - `failed`: the payout failed. Mercury retries in a later batch once the
+	//   submitter fixes their payout account, unless they've left the organization.
+	// - `paidOutsideMercury`: an approver recorded that the submitter was paid outside
+	//   Mercury, so Mercury won't pay it. Its review status is `approved`.
 	//
 	// Any of "pending", "initiated", "paid", "failed", "paidOutsideMercury".
 	PaymentStatus ReimbursementPaymentStatus `json:"paymentStatus" api:"required"`
@@ -357,15 +357,15 @@ type ReimbursementListItem struct {
 	Currency    string                    `json:"currency" api:"required"`
 	// Payout state, separate from review.
 	//
-	//   - `pending`: no payout in progress. The reimbursement isn't approved yet, or
-	//     it's approved and waiting for a payout batch. A canceled payout, or one
-	//     Mercury retries automatically, also returns to `pending`.
-	//   - `initiated`: the payout is in progress.
-	//   - `paid`: the payout completed.
-	//   - `failed`: the payout failed. Mercury retries in a later batch once the
-	//     submitter fixes their payout account, unless they've left the organization.
-	//   - `paidOutsideMercury`: an approver recorded that the submitter was paid outside
-	//     Mercury, so Mercury won't pay it. Its review status is `approved`.
+	// - `pending`: no payout in progress. The reimbursement isn't approved yet, or
+	//   it's approved and waiting for a payout batch. A canceled payout, or one
+	//   Mercury retries automatically, also returns to `pending`.
+	// - `initiated`: the payout is in progress.
+	// - `paid`: the payout completed.
+	// - `failed`: the payout failed. Mercury retries in a later batch once the
+	//   submitter fixes their payout account, unless they've left the organization.
+	// - `paidOutsideMercury`: an approver recorded that the submitter was paid outside
+	//   Mercury, so Mercury won't pay it. Its review status is `approved`.
 	//
 	// Any of "pending", "initiated", "paid", "failed", "paidOutsideMercury".
 	PaymentStatus ReimbursementPaymentStatus `json:"paymentStatus" api:"required"`
