@@ -1005,7 +1005,7 @@ type RecipientListParams struct {
 // URLQuery serializes [RecipientListParams]'s query parameters as `url.Values`.
 func (r RecipientListParams) URLQuery() (v url.Values, err error) {
 	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
-		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		ArrayFormat:  apiquery.ArrayQueryFormatRepeat,
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }

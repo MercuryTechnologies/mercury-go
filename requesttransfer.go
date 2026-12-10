@@ -213,7 +213,7 @@ type RequestTransferGetRequestTransferParams struct {
 // as `url.Values`.
 func (r RequestTransferGetRequestTransferParams) URLQuery() (v url.Values, err error) {
 	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
-		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		ArrayFormat:  apiquery.ArrayQueryFormatRepeat,
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }

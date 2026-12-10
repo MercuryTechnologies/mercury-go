@@ -378,7 +378,7 @@ type AccountListParams struct {
 // URLQuery serializes [AccountListParams]'s query parameters as `url.Values`.
 func (r AccountListParams) URLQuery() (v url.Values, err error) {
 	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
-		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		ArrayFormat:  apiquery.ArrayQueryFormatRepeat,
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }
