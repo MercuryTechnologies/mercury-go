@@ -62,8 +62,10 @@ func (r *TransactionService) Update(ctx context.Context, transactionID string, b
 // Each transaction includes its amount, status, created date (createdAt), posted
 // date (postedAt), and counterparty name (counterpartyName). This endpoint does
 // not need Books. For treasury account transactions, use getTreasuryTransactions.
-// Supports advanced filtering by date ranges, status, categories, and cursor-based
-// pagination.
+// Supports advanced filtering by date ranges, status, accountingStatus,
+// reviewGroup, categories, and cursor-based pagination. start and end filter
+// created time. GET /accounting/needs-review filters those dates on posted time,
+// so with dates a reviewGroup list can differ from those counts.
 func (r *TransactionService) List(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) (res *pagination.CursorIDTransactions[Transaction], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -87,14 +89,17 @@ func (r *TransactionService) List(ctx context.Context, query TransactionListPara
 // Each transaction includes its amount, status, created date (createdAt), posted
 // date (postedAt), and counterparty name (counterpartyName). This endpoint does
 // not need Books. For treasury account transactions, use getTreasuryTransactions.
-// Supports advanced filtering by date ranges, status, categories, and cursor-based
-// pagination.
+// Supports advanced filtering by date ranges, status, accountingStatus,
+// reviewGroup, categories, and cursor-based pagination. start and end filter
+// created time. GET /accounting/needs-review filters those dates on posted time,
+// so with dates a reviewGroup list can differ from those counts.
 func (r *TransactionService) ListAutoPaging(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) *pagination.CursorIDTransactionsAutoPager[Transaction] {
 	return pagination.NewCursorIDTransactionsAutoPager(r.List(ctx, query, opts...))
 }
 
 // Retrieve a single transaction by its ID. Returns full transaction details
-// including attachments, check images, and related metadata.
+// including attachments, check images, accounting status, what blocks marking it
+// ready, how its GL code was applied, and related metadata.
 func (r *TransactionService) Get(ctx context.Context, transactionID string, opts ...option.RequestOption) (res *Transaction, err error) {
 	opts = slices.Concat(r.options, opts)
 	if transactionID == "" {
@@ -649,11 +654,22 @@ type TransactionListParams struct {
 	// start_after or end_before.
 	StartAt   param.Opt[string] `query:"start_at,omitzero" json:"-"`
 	AccountID []string          `query:"accountId,omitzero" format:"uuid" json:"-"`
-	CardID    []string          `query:"cardId,omitzero" json:"-"`
+	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded".
+	AccountingStatus []string `query:"accountingStatus,omitzero" json:"-"`
+	CardID           []string `query:"cardId,omitzero" json:"-"`
 	// Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'
 	//
 	// Any of "asc", "desc".
 	Order TransactionListParamsOrder `query:"order,omitzero" json:"-"`
+	// Needs Review group to list. One of readyToApprove, needsReview, missingCoding,
+	// or missingReceiptOrNote, the same names GET /accounting/needs-review counts.
+	// Combine it only with accountingStatus=pending. start and end on this list filter
+	// created time. The needs-review counts filter start and end on posted time, which
+	// is created time until a transaction posts, so with dates the list and the counts
+	// can differ.
+	//
+	// Any of "readyToApprove", "needsReview", "missingCoding", "missingReceiptOrNote".
+	ReviewGroup TransactionListParamsReviewGroup `query:"reviewGroup,omitzero" json:"-"`
 	// Any of "pending", "sent", "cancelled", "failed", "reversed", "blocked".
 	Status []string `query:"status,omitzero" json:"-"`
 	paramObj
@@ -673,4 +689,19 @@ type TransactionListParamsOrder string
 const (
 	TransactionListParamsOrderAsc  TransactionListParamsOrder = "asc"
 	TransactionListParamsOrderDesc TransactionListParamsOrder = "desc"
+)
+
+// Needs Review group to list. One of readyToApprove, needsReview, missingCoding,
+// or missingReceiptOrNote, the same names GET /accounting/needs-review counts.
+// Combine it only with accountingStatus=pending. start and end on this list filter
+// created time. The needs-review counts filter start and end on posted time, which
+// is created time until a transaction posts, so with dates the list and the counts
+// can differ.
+type TransactionListParamsReviewGroup string
+
+const (
+	TransactionListParamsReviewGroupReadyToApprove       TransactionListParamsReviewGroup = "readyToApprove"
+	TransactionListParamsReviewGroupNeedsReview          TransactionListParamsReviewGroup = "needsReview"
+	TransactionListParamsReviewGroupMissingCoding        TransactionListParamsReviewGroup = "missingCoding"
+	TransactionListParamsReviewGroupMissingReceiptOrNote TransactionListParamsReviewGroup = "missingReceiptOrNote"
 )
