@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.17.1](https://github.com/MercuryTechnologies/mercury-go/compare/v0.17.0...v0.17.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **stainless:** repeat array query params to fix 400s on multi-value list filters ([7d53524](https://github.com/MercuryTechnologies/mercury-go/commit/7d53524798ab1823253bf481ba6d7c8e81633d6e))
+
+
+### Chores
+
+* sync specs from MWB@v2026.12.07.86391+f44b2d0 ([6c568d0](https://github.com/MercuryTechnologies/mercury-go/commit/6c568d06fb88231e5ba6de5575c081deac70d11b))
+* sync specs from MWB@v2026.12.07.86460+c76e1eb ([433196b](https://github.com/MercuryTechnologies/mercury-go/commit/433196bc70978af5045a13179ea67f98d07f327f))
+* sync specs from MWB@v2026.12.07.86511+4e32481 ([88a1e98](https://github.com/MercuryTechnologies/mercury-go/commit/88a1e98d210c7d74ac3802027cf06180da55f3b7))
+* sync specs from MWB@v2026.12.08.86565+f97454c ([6ba8a49](https://github.com/MercuryTechnologies/mercury-go/commit/6ba8a49f0a6764522de3e1c015b0abb35ab767f3))
+* sync specs from MWB@v2026.12.08.86717+4f340b7 ([6f01b0a](https://github.com/MercuryTechnologies/mercury-go/commit/6f01b0a3e02e7e9abe4fe7a64710d2770c07006c))
+* sync specs from MWB@v2026.12.09.87032+621f458 ([c017704](https://github.com/MercuryTechnologies/mercury-go/commit/c0177041aada1457b797600ecf45e351c7f56c41))
+* sync specs from MWB@v2026.12.09.87166+3a8f087 ([4fb6394](https://github.com/MercuryTechnologies/mercury-go/commit/4fb63948556b9b489642d8640bb75eaa03a8354a))
+
 ## [0.17.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.16.1...v0.17.0) (2026-12-07)
 
 
