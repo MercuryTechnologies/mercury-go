@@ -484,6 +484,9 @@ type TransactionAccountingStatus struct {
 	// or not categorizable, even on an unmapped account. Null unless the caller can
 	// read accounting fields.
 	MissingGlAccountMapping bool `json:"missingGlAccountMapping" api:"nullable"`
+	// Link to this transaction in the accounting integration, when it has synced and
+	// the integration sent one. Null unless the caller can read accounting fields.
+	PlatformURL string `json:"platformUrl" api:"nullable"`
 	// When the transaction was last marked as reviewed. Null if it has not been
 	// reviewed.
 	ReviewedAt string `json:"reviewedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
@@ -503,6 +506,7 @@ type TransactionAccountingStatus struct {
 		ExcludedAt              respjson.Field
 		MarkReadyBlockers       respjson.Field
 		MissingGlAccountMapping respjson.Field
+		PlatformURL             respjson.Field
 		ReviewedAt              respjson.Field
 		SyncedAt                respjson.Field
 		SyncStartedAt           respjson.Field
