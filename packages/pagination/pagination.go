@@ -619,6 +619,406 @@ func (r *CursorIDCategoriesAutoPager[T]) Index() int {
 	return r.run
 }
 
+type CursorIDGlCodes[T any] struct {
+	GlCodes []T `json:"glCodes"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		GlCodes     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+	cfg *requestconfig.RequestConfig
+	res *http.Response
+}
+
+// Returns the unmodified JSON received from the API
+func (r CursorIDGlCodes[T]) RawJSON() string { return r.JSON.raw }
+func (r *CursorIDGlCodes[T]) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// GetNextPage returns the next page as defined by this pagination style. When
+// there is no next page, this function will return a 'nil' for the page value, but
+// will not return an error
+func (r *CursorIDGlCodes[T]) GetNextPage() (res *CursorIDGlCodes[T], err error) {
+	if len(r.GlCodes) == 0 {
+		return nil, nil
+	}
+	items := r.GlCodes
+	if items == nil || len(items) == 0 {
+		return nil, nil
+	}
+	cfg := r.cfg.Clone(r.cfg.Context)
+	value := reflect.ValueOf(items[len(items)-1])
+	field := value.FieldByName("ID")
+	err = cfg.Apply(option.WithQuery("start_after", field.Interface().(string)))
+	if err != nil {
+		return nil, err
+	}
+	var raw *http.Response
+	cfg.ResponseInto = &raw
+	cfg.ResponseBodyInto = &res
+	err = cfg.Execute()
+	if err != nil {
+		return nil, err
+	}
+	res.SetPageConfig(cfg, raw)
+	return res, nil
+}
+
+func (r *CursorIDGlCodes[T]) SetPageConfig(cfg *requestconfig.RequestConfig, res *http.Response) {
+	if r == nil {
+		r = &CursorIDGlCodes[T]{}
+	}
+	r.cfg = cfg
+	r.res = res
+}
+
+type CursorIDGlCodesAutoPager[T any] struct {
+	page *CursorIDGlCodes[T]
+	cur  T
+	idx  int
+	run  int
+	err  error
+	paramObj
+}
+
+func NewCursorIDGlCodesAutoPager[T any](page *CursorIDGlCodes[T], err error) *CursorIDGlCodesAutoPager[T] {
+	return &CursorIDGlCodesAutoPager[T]{
+		page: page,
+		err:  err,
+	}
+}
+
+func (r *CursorIDGlCodesAutoPager[T]) Next() bool {
+	if r.page == nil || len(r.page.GlCodes) == 0 {
+		return false
+	}
+	if r.idx >= len(r.page.GlCodes) {
+		r.idx = 0
+		r.page, r.err = r.page.GetNextPage()
+		if r.err != nil || r.page == nil || len(r.page.GlCodes) == 0 {
+			return false
+		}
+	}
+	r.cur = r.page.GlCodes[r.idx]
+	r.run += 1
+	r.idx += 1
+	return true
+}
+
+func (r *CursorIDGlCodesAutoPager[T]) Current() T {
+	return r.cur
+}
+
+func (r *CursorIDGlCodesAutoPager[T]) Err() error {
+	return r.err
+}
+
+func (r *CursorIDGlCodesAutoPager[T]) Index() int {
+	return r.run
+}
+
+type CursorIDClasses[T any] struct {
+	Classes []T `json:"classes"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Classes     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+	cfg *requestconfig.RequestConfig
+	res *http.Response
+}
+
+// Returns the unmodified JSON received from the API
+func (r CursorIDClasses[T]) RawJSON() string { return r.JSON.raw }
+func (r *CursorIDClasses[T]) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// GetNextPage returns the next page as defined by this pagination style. When
+// there is no next page, this function will return a 'nil' for the page value, but
+// will not return an error
+func (r *CursorIDClasses[T]) GetNextPage() (res *CursorIDClasses[T], err error) {
+	if len(r.Classes) == 0 {
+		return nil, nil
+	}
+	items := r.Classes
+	if items == nil || len(items) == 0 {
+		return nil, nil
+	}
+	cfg := r.cfg.Clone(r.cfg.Context)
+	value := reflect.ValueOf(items[len(items)-1])
+	field := value.FieldByName("ID")
+	err = cfg.Apply(option.WithQuery("start_after", field.Interface().(string)))
+	if err != nil {
+		return nil, err
+	}
+	var raw *http.Response
+	cfg.ResponseInto = &raw
+	cfg.ResponseBodyInto = &res
+	err = cfg.Execute()
+	if err != nil {
+		return nil, err
+	}
+	res.SetPageConfig(cfg, raw)
+	return res, nil
+}
+
+func (r *CursorIDClasses[T]) SetPageConfig(cfg *requestconfig.RequestConfig, res *http.Response) {
+	if r == nil {
+		r = &CursorIDClasses[T]{}
+	}
+	r.cfg = cfg
+	r.res = res
+}
+
+type CursorIDClassesAutoPager[T any] struct {
+	page *CursorIDClasses[T]
+	cur  T
+	idx  int
+	run  int
+	err  error
+	paramObj
+}
+
+func NewCursorIDClassesAutoPager[T any](page *CursorIDClasses[T], err error) *CursorIDClassesAutoPager[T] {
+	return &CursorIDClassesAutoPager[T]{
+		page: page,
+		err:  err,
+	}
+}
+
+func (r *CursorIDClassesAutoPager[T]) Next() bool {
+	if r.page == nil || len(r.page.Classes) == 0 {
+		return false
+	}
+	if r.idx >= len(r.page.Classes) {
+		r.idx = 0
+		r.page, r.err = r.page.GetNextPage()
+		if r.err != nil || r.page == nil || len(r.page.Classes) == 0 {
+			return false
+		}
+	}
+	r.cur = r.page.Classes[r.idx]
+	r.run += 1
+	r.idx += 1
+	return true
+}
+
+func (r *CursorIDClassesAutoPager[T]) Current() T {
+	return r.cur
+}
+
+func (r *CursorIDClassesAutoPager[T]) Err() error {
+	return r.err
+}
+
+func (r *CursorIDClassesAutoPager[T]) Index() int {
+	return r.run
+}
+
+type CursorIDDepartments[T any] struct {
+	Departments []T `json:"departments"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Departments respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+	cfg *requestconfig.RequestConfig
+	res *http.Response
+}
+
+// Returns the unmodified JSON received from the API
+func (r CursorIDDepartments[T]) RawJSON() string { return r.JSON.raw }
+func (r *CursorIDDepartments[T]) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// GetNextPage returns the next page as defined by this pagination style. When
+// there is no next page, this function will return a 'nil' for the page value, but
+// will not return an error
+func (r *CursorIDDepartments[T]) GetNextPage() (res *CursorIDDepartments[T], err error) {
+	if len(r.Departments) == 0 {
+		return nil, nil
+	}
+	items := r.Departments
+	if items == nil || len(items) == 0 {
+		return nil, nil
+	}
+	cfg := r.cfg.Clone(r.cfg.Context)
+	value := reflect.ValueOf(items[len(items)-1])
+	field := value.FieldByName("ID")
+	err = cfg.Apply(option.WithQuery("start_after", field.Interface().(string)))
+	if err != nil {
+		return nil, err
+	}
+	var raw *http.Response
+	cfg.ResponseInto = &raw
+	cfg.ResponseBodyInto = &res
+	err = cfg.Execute()
+	if err != nil {
+		return nil, err
+	}
+	res.SetPageConfig(cfg, raw)
+	return res, nil
+}
+
+func (r *CursorIDDepartments[T]) SetPageConfig(cfg *requestconfig.RequestConfig, res *http.Response) {
+	if r == nil {
+		r = &CursorIDDepartments[T]{}
+	}
+	r.cfg = cfg
+	r.res = res
+}
+
+type CursorIDDepartmentsAutoPager[T any] struct {
+	page *CursorIDDepartments[T]
+	cur  T
+	idx  int
+	run  int
+	err  error
+	paramObj
+}
+
+func NewCursorIDDepartmentsAutoPager[T any](page *CursorIDDepartments[T], err error) *CursorIDDepartmentsAutoPager[T] {
+	return &CursorIDDepartmentsAutoPager[T]{
+		page: page,
+		err:  err,
+	}
+}
+
+func (r *CursorIDDepartmentsAutoPager[T]) Next() bool {
+	if r.page == nil || len(r.page.Departments) == 0 {
+		return false
+	}
+	if r.idx >= len(r.page.Departments) {
+		r.idx = 0
+		r.page, r.err = r.page.GetNextPage()
+		if r.err != nil || r.page == nil || len(r.page.Departments) == 0 {
+			return false
+		}
+	}
+	r.cur = r.page.Departments[r.idx]
+	r.run += 1
+	r.idx += 1
+	return true
+}
+
+func (r *CursorIDDepartmentsAutoPager[T]) Current() T {
+	return r.cur
+}
+
+func (r *CursorIDDepartmentsAutoPager[T]) Err() error {
+	return r.err
+}
+
+func (r *CursorIDDepartmentsAutoPager[T]) Index() int {
+	return r.run
+}
+
+type CursorIDVendors[T any] struct {
+	Vendors []T `json:"vendors"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Vendors     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+	cfg *requestconfig.RequestConfig
+	res *http.Response
+}
+
+// Returns the unmodified JSON received from the API
+func (r CursorIDVendors[T]) RawJSON() string { return r.JSON.raw }
+func (r *CursorIDVendors[T]) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// GetNextPage returns the next page as defined by this pagination style. When
+// there is no next page, this function will return a 'nil' for the page value, but
+// will not return an error
+func (r *CursorIDVendors[T]) GetNextPage() (res *CursorIDVendors[T], err error) {
+	if len(r.Vendors) == 0 {
+		return nil, nil
+	}
+	items := r.Vendors
+	if items == nil || len(items) == 0 {
+		return nil, nil
+	}
+	cfg := r.cfg.Clone(r.cfg.Context)
+	value := reflect.ValueOf(items[len(items)-1])
+	field := value.FieldByName("ID")
+	err = cfg.Apply(option.WithQuery("start_after", field.Interface().(string)))
+	if err != nil {
+		return nil, err
+	}
+	var raw *http.Response
+	cfg.ResponseInto = &raw
+	cfg.ResponseBodyInto = &res
+	err = cfg.Execute()
+	if err != nil {
+		return nil, err
+	}
+	res.SetPageConfig(cfg, raw)
+	return res, nil
+}
+
+func (r *CursorIDVendors[T]) SetPageConfig(cfg *requestconfig.RequestConfig, res *http.Response) {
+	if r == nil {
+		r = &CursorIDVendors[T]{}
+	}
+	r.cfg = cfg
+	r.res = res
+}
+
+type CursorIDVendorsAutoPager[T any] struct {
+	page *CursorIDVendors[T]
+	cur  T
+	idx  int
+	run  int
+	err  error
+	paramObj
+}
+
+func NewCursorIDVendorsAutoPager[T any](page *CursorIDVendors[T], err error) *CursorIDVendorsAutoPager[T] {
+	return &CursorIDVendorsAutoPager[T]{
+		page: page,
+		err:  err,
+	}
+}
+
+func (r *CursorIDVendorsAutoPager[T]) Next() bool {
+	if r.page == nil || len(r.page.Vendors) == 0 {
+		return false
+	}
+	if r.idx >= len(r.page.Vendors) {
+		r.idx = 0
+		r.page, r.err = r.page.GetNextPage()
+		if r.err != nil || r.page == nil || len(r.page.Vendors) == 0 {
+			return false
+		}
+	}
+	r.cur = r.page.Vendors[r.idx]
+	r.run += 1
+	r.idx += 1
+	return true
+}
+
+func (r *CursorIDVendorsAutoPager[T]) Current() T {
+	return r.cur
+}
+
+func (r *CursorIDVendorsAutoPager[T]) Err() error {
+	return r.err
+}
+
+func (r *CursorIDVendorsAutoPager[T]) Index() int {
+	return r.run
+}
+
 type CursorIDUsers[T any] struct {
 	Users []T `json:"users"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].

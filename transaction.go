@@ -459,7 +459,7 @@ type TransactionAccountingStatus struct {
 	// is errored and the caller can read accounting fields.
 	//
 	// Any of "platform", "rutter", "mercury", "unknown".
-	ErrorCategory string `json:"errorCategory" api:"nullable"`
+	ErrorCategory AccountingSyncErrorCategory `json:"errorCategory" api:"nullable"`
 	// When the sync of the transaction to the accounting integration failed. Null if
 	// it has not failed.
 	ErroredAt string `json:"erroredAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`

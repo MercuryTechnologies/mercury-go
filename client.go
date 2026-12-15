@@ -42,7 +42,8 @@ type Client struct {
 	// Manage organization team members
 	Users UserService
 	// Manage webhooks
-	Webhooks WebhookService
+	Webhooks   WebhookService
+	Accounting AccountingService
 	// Manage bank accounts
 	Accounts AccountService
 	// Manage payment recipients
@@ -105,6 +106,7 @@ func NewClient(opts ...option.RequestOption) (r Client) {
 	r.Treasury = NewTreasuryService(opts...)
 	r.Users = NewUserService(opts...)
 	r.Webhooks = NewWebhookService(opts...)
+	r.Accounting = NewAccountingService(opts...)
 	r.Accounts = NewAccountService(opts...)
 	r.Recipients = NewRecipientService(opts...)
 	r.Transactions = NewTransactionService(opts...)

@@ -334,6 +334,72 @@ Methods:
 - <code title="get /webhooks/{webhookEndpointId}">client.Webhooks.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#WebhookService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, webhookEndpointID <a href="https://pkg.go.dev/builtin#string">string</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#Webhook">Webhook</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 - <code title="post /webhooks/{webhookEndpointId}/verify">client.Webhooks.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#WebhookService.Verify">Verify</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, webhookEndpointID <a href="https://pkg.go.dev/builtin#string">string</a>, body <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#WebhookVerifyParams">WebhookVerifyParams</a>) <a href="https://pkg.go.dev/builtin#error">error</a></code>
 
+# Accounting
+
+Response Types:
+
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingAutoSyncCadence">AccountingAutoSyncCadence</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingClass">AccountingClass</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingClassesResponse">AccountingClassesResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingConnectionHealthStatus">AccountingConnectionHealthStatus</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingConnectionType">AccountingConnectionType</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingDepartment">AccountingDepartment</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingDepartmentsResponse">AccountingDepartmentsResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingGlCode">AccountingGlCode</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingGlCodesResponse">AccountingGlCodesResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationConnection">AccountingIntegrationConnection</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationOnboardingStatus">AccountingIntegrationOnboardingStatus</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationPlatform">AccountingIntegrationPlatform</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationResponse">AccountingIntegrationResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingNeedsReviewResponse">AccountingNeedsReviewResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingSyncErrorCategory">AccountingSyncErrorCategory</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingSyncErrorGroup">AccountingSyncErrorGroup</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingSyncErrorsResponse">AccountingSyncErrorsResponse</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingVendor">AccountingVendor</a>
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingVendorsResponse">AccountingVendorsResponse</a>
+
+## GlCodes
+
+Methods:
+
+- <code title="get /accounting/gl-codes">client.Accounting.GlCodes.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingGlCodeService.List">List</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingGlCodeListParams">AccountingGlCodeListParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination#CursorIDGlCodes">CursorIDGlCodes</a>[<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingGlCode">AccountingGlCode</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## Classes
+
+Methods:
+
+- <code title="get /accounting/classes">client.Accounting.Classes.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingClassService.List">List</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingClassListParams">AccountingClassListParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination#CursorIDClasses">CursorIDClasses</a>[<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingClass">AccountingClass</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## Departments
+
+Methods:
+
+- <code title="get /accounting/departments">client.Accounting.Departments.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingDepartmentService.List">List</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingDepartmentListParams">AccountingDepartmentListParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination#CursorIDDepartments">CursorIDDepartments</a>[<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingDepartment">AccountingDepartment</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## Vendors
+
+Methods:
+
+- <code title="get /accounting/vendors">client.Accounting.Vendors.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingVendorService.List">List</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingVendorListParams">AccountingVendorListParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go/packages/pagination#CursorIDVendors">CursorIDVendors</a>[<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingVendor">AccountingVendor</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## Integration
+
+Methods:
+
+- <code title="get /accounting/integration">client.Accounting.Integration.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingIntegrationResponse">AccountingIntegrationResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## NeedsReview
+
+Methods:
+
+- <code title="get /accounting/needs-review">client.Accounting.NeedsReview.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingNeedsReviewService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingNeedsReviewGetParams">AccountingNeedsReviewGetParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingNeedsReviewResponse">AccountingNeedsReviewResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
+## SyncErrors
+
+Methods:
+
+- <code title="get /accounting/sync-errors">client.Accounting.SyncErrors.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingSyncErrorService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountingSyncErrorsResponse">AccountingSyncErrorsResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
 # Accounts
 
 Response Types:
