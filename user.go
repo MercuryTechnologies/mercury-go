@@ -40,6 +40,28 @@ func NewUserService(opts ...option.RequestOption) (r UserService) {
 	return
 }
 
+// Invite a person to the organization as an administrator or employee. The invite
+// is sent by email and stays pending until accepted.
+func (r *UserService) New(ctx context.Context, body UserNewParams, opts ...option.RequestOption) (res *UserNewResponse, err error) {
+	opts = slices.Concat(r.options, opts)
+	path := "users"
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
+}
+
+// Change a member's first name, last name, or role (administrator or employee).
+// Omitted fields keep their current value.
+func (r *UserService) Update(ctx context.Context, userID string, body UserUpdateParams, opts ...option.RequestOption) (res *User, err error) {
+	opts = slices.Concat(r.options, opts)
+	if userID == "" {
+		err = errors.New("missing required userId parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("users/%s", userID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
+}
+
 // Get all users
 func (r *UserService) List(ctx context.Context, query UserListParams, opts ...option.RequestOption) (res *pagination.CursorIDUsers[User], err error) {
 	var raw *http.Response
@@ -63,6 +85,19 @@ func (r *UserService) ListAutoPaging(ctx context.Context, query UserListParams, 
 	return pagination.NewCursorIDUsersAutoPager(r.List(ctx, query, opts...))
 }
 
+// Remove a member from the organization.
+func (r *UserService) Delete(ctx context.Context, userID string, opts ...option.RequestOption) (err error) {
+	opts = slices.Concat(r.options, opts)
+	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
+	if userID == "" {
+		err = errors.New("missing required userId parameter")
+		return err
+	}
+	path := fmt.Sprintf("users/%s", userID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
+	return err
+}
+
 // Get user by ID
 func (r *UserService) Get(ctx context.Context, userID string, opts ...option.RequestOption) (res *User, err error) {
 	opts = slices.Concat(r.options, opts)
@@ -75,6 +110,23 @@ func (r *UserService) Get(ctx context.Context, userID string, opts ...option.Req
 	return res, err
 }
 
+type APIUserRole string
+
+const (
+	APIUserRoleAdministrator APIUserRole = "administrator"
+	APIUserRoleBookkeeper    APIUserRole = "bookkeeper"
+	APIUserRoleCustomUser    APIUserRole = "customUser"
+	APIUserRoleCardOnlyUser  APIUserRole = "cardOnlyUser"
+	APIUserRoleEmployee      APIUserRole = "employee"
+)
+
+type AssignableUserRole string
+
+const (
+	AssignableUserRoleAdministrator AssignableUserRole = "administrator"
+	AssignableUserRoleEmployee      AssignableUserRole = "employee"
+)
+
 // Details of a user within an organization.
 type User struct {
 	// User's email address
@@ -86,7 +138,7 @@ type User struct {
 	// User's role within the organization
 	//
 	// Any of "administrator", "bookkeeper", "customUser", "cardOnlyUser", "employee".
-	OrganizationRole UserOrganizationRole `json:"organizationRole" api:"required"`
+	OrganizationRole APIUserRole `json:"organizationRole" api:"required"`
 	// ID for the user
 	UserID string `json:"userId" api:"required" format:"uuid"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -107,16 +159,73 @@ func (r *User) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// User's role within the organization
-type UserOrganizationRole string
+type UserNewResponse struct {
+	Email     string `json:"email" api:"required"`
+	FirstName string `json:"firstName" api:"required"`
+	// ID for the invite
+	InviteID string `json:"inviteId" api:"required" format:"uuid"`
+	LastName string `json:"lastName" api:"required"`
+	// Any of "administrator", "bookkeeper", "customUser", "cardOnlyUser", "employee".
+	OrganizationRole APIUserRole `json:"organizationRole" api:"required"`
+	// Any of "pending".
+	Status UserNewResponseStatus `json:"status" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Email            respjson.Field
+		FirstName        respjson.Field
+		InviteID         respjson.Field
+		LastName         respjson.Field
+		OrganizationRole respjson.Field
+		Status           respjson.Field
+		ExtraFields      map[string]respjson.Field
+		raw              string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UserNewResponse) RawJSON() string { return r.JSON.raw }
+func (r *UserNewResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type UserNewResponseStatus string
 
 const (
-	UserOrganizationRoleAdministrator UserOrganizationRole = "administrator"
-	UserOrganizationRoleBookkeeper    UserOrganizationRole = "bookkeeper"
-	UserOrganizationRoleCustomUser    UserOrganizationRole = "customUser"
-	UserOrganizationRoleCardOnlyUser  UserOrganizationRole = "cardOnlyUser"
-	UserOrganizationRoleEmployee      UserOrganizationRole = "employee"
+	UserNewResponseStatusPending UserNewResponseStatus = "pending"
 )
+
+type UserNewParams struct {
+	Email     string `json:"email" api:"required"`
+	FirstName string `json:"firstName" api:"required"`
+	LastName  string `json:"lastName" api:"required"`
+	// Any of "administrator", "employee".
+	Role AssignableUserRole `json:"role,omitzero" api:"required"`
+	paramObj
+}
+
+func (r UserNewParams) MarshalJSON() (data []byte, err error) {
+	type shadow UserNewParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *UserNewParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type UserUpdateParams struct {
+	FirstName param.Opt[string] `json:"firstName,omitzero"`
+	LastName  param.Opt[string] `json:"lastName,omitzero"`
+	// Any of "administrator", "employee".
+	Role AssignableUserRole `json:"role,omitzero"`
+	paramObj
+}
+
+func (r UserUpdateParams) MarshalJSON() (data []byte, err error) {
+	type shadow UserUpdateParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *UserUpdateParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
 
 type UserListParams struct {
 	// The ID of the user to end the page before (exclusive). When provided, results
