@@ -16,8 +16,8 @@ import (
 )
 
 // Read the connected accounting integration, its GL codes, classes, departments,
-// and vendors, the Needs Review counts, and sync errors grouped by reason. Code a
-// transaction, mark it reviewed, or keep it out of sync.
+// vendors, and customers, the Needs Review counts, and sync errors grouped by
+// reason. Code a transaction, mark it reviewed, or keep it out of sync.
 //
 // AccountingVendorService contains methods and other services that help with
 // interacting with the mercury API.
@@ -42,8 +42,9 @@ func NewAccountingVendorService(opts ...option.RequestOption) (r AccountingVendo
 // (QuickBooks, Xero, or NetSuite), ordered by name. Each vendor has an id, a name,
 // and platformUrl when the sync stored a link. The id is the ERP vendor id to use
 // when assigning a vendor to a transaction. These are not Mercury recipients, not
-// the recipient-to-vendor mapping, and not Mercury Books counterparties. An
-// organization with no ERP returns an empty list.
+// the recipient-to-vendor mapping, and not Mercury Books counterparties. For an
+// ERP customer, use listAccountingCustomers. An organization with no ERP returns
+// an empty list.
 func (r *AccountingVendorService) List(ctx context.Context, query AccountingVendorListParams, opts ...option.RequestOption) (res *pagination.CursorIDVendors[AccountingVendor], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -65,8 +66,9 @@ func (r *AccountingVendorService) List(ctx context.Context, query AccountingVend
 // (QuickBooks, Xero, or NetSuite), ordered by name. Each vendor has an id, a name,
 // and platformUrl when the sync stored a link. The id is the ERP vendor id to use
 // when assigning a vendor to a transaction. These are not Mercury recipients, not
-// the recipient-to-vendor mapping, and not Mercury Books counterparties. An
-// organization with no ERP returns an empty list.
+// the recipient-to-vendor mapping, and not Mercury Books counterparties. For an
+// ERP customer, use listAccountingCustomers. An organization with no ERP returns
+// an empty list.
 func (r *AccountingVendorService) ListAutoPaging(ctx context.Context, query AccountingVendorListParams, opts ...option.RequestOption) *pagination.CursorIDVendorsAutoPager[AccountingVendor] {
 	return pagination.NewCursorIDVendorsAutoPager(r.List(ctx, query, opts...))
 }

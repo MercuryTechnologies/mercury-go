@@ -16,8 +16,8 @@ import (
 )
 
 // Read the connected accounting integration, its GL codes, classes, departments,
-// and vendors, the Needs Review counts, and sync errors grouped by reason. Code a
-// transaction, mark it reviewed, or keep it out of sync.
+// vendors, and customers, the Needs Review counts, and sync errors grouped by
+// reason. Code a transaction, mark it reviewed, or keep it out of sync.
 //
 // AccountingClassService contains methods and other services that help with
 // interacting with the mercury API.
