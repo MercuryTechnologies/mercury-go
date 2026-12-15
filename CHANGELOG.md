@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.18.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.17.1...v0.18.0) (2026-12-15)
+
+
+### Features
+
+* **stainless:** add users.create, users.update and users.delete ([c1548f8](https://github.com/MercuryTechnologies/mercury-go/commit/c1548f88b7bf598762bddafafd5a5dd486f803a7))
+
+
+### Chores
+
+* sync specs from MWB@v2026.12.14.87296+02ac596 ([425c599](https://github.com/MercuryTechnologies/mercury-go/commit/425c5990d1877402cac44481824f2275a3af7ac0))
+* sync specs from MWB@v2026.12.15.87637+50f8189 ([88be121](https://github.com/MercuryTechnologies/mercury-go/commit/88be121eebdc1f09be0fd5886d15e16fc1b620fa))
+
 ## [0.17.1](https://github.com/MercuryTechnologies/mercury-go/compare/v0.17.0...v0.17.1) (2026-12-10)
 
 
