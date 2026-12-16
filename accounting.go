@@ -18,31 +18,38 @@ type AccountingService struct {
 	options []option.RequestOption
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	GlCodes AccountingGlCodeService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	Classes AccountingClassService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	Departments AccountingDepartmentService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	Vendors AccountingVendorService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	Integration AccountingIntegrationService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	NeedsReview AccountingNeedsReviewService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
-	// reason. Code a transaction, mark it reviewed, or keep it out of sync.
+	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
+	// reviewed transactions to the ERP.
 	SyncErrors AccountingSyncErrorService
 }
 

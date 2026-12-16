@@ -63,9 +63,12 @@ func (r *TransactionService) Update(ctx context.Context, transactionID string, b
 // date (postedAt), and counterparty name (counterpartyName). This endpoint does
 // not need Books. For treasury account transactions, use getTreasuryTransactions.
 // Supports advanced filtering by date ranges, status, accountingStatus,
-// reviewGroup, categories, and cursor-based pagination. start and end filter
-// created time. GET /accounting/needs-review filters those dates on posted time,
-// so with dates a reviewGroup list can differ from those counts.
+// reviewGroup, categories, uncategorized, and cursor-based pagination. Pass
+// uncategorized=true to list transactions with no custom category (categoryId).
+// That filter is not mercuryCategory and not a missing GL code. uncategorized=true
+// can't be combined with categoryId. start and end filter created time. GET
+// /accounting/needs-review filters those dates on posted time, so with dates a
+// reviewGroup list can differ from those counts.
 func (r *TransactionService) List(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) (res *pagination.CursorIDTransactions[Transaction], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.options, opts)
@@ -90,9 +93,12 @@ func (r *TransactionService) List(ctx context.Context, query TransactionListPara
 // date (postedAt), and counterparty name (counterpartyName). This endpoint does
 // not need Books. For treasury account transactions, use getTreasuryTransactions.
 // Supports advanced filtering by date ranges, status, accountingStatus,
-// reviewGroup, categories, and cursor-based pagination. start and end filter
-// created time. GET /accounting/needs-review filters those dates on posted time,
-// so with dates a reviewGroup list can differ from those counts.
+// reviewGroup, categories, uncategorized, and cursor-based pagination. Pass
+// uncategorized=true to list transactions with no custom category (categoryId).
+// That filter is not mercuryCategory and not a missing GL code. uncategorized=true
+// can't be combined with categoryId. start and end filter created time. GET
+// /accounting/needs-review filters those dates on posted time, so with dates a
+// reviewGroup list can differ from those counts.
 func (r *TransactionService) ListAutoPaging(ctx context.Context, query TransactionListParams, opts ...option.RequestOption) *pagination.CursorIDTransactionsAutoPager[Transaction] {
 	return pagination.NewCursorIDTransactionsAutoPager(r.List(ctx, query, opts...))
 }
@@ -656,8 +662,13 @@ type TransactionListParams struct {
 	// will begin with and include the resource with this ID. Use this to retrieve a
 	// specific page when you know the exact starting point. Cannot be combined with
 	// start_after or end_before.
-	StartAt   param.Opt[string] `query:"start_at,omitzero" json:"-"`
-	AccountID []string          `query:"accountId,omitzero" format:"uuid" json:"-"`
+	StartAt param.Opt[string] `query:"start_at,omitzero" json:"-"`
+	// true keeps transactions with no custom category (categoryId). false keeps
+	// transactions that have one. Omit it to apply no filter. uncategorized=true can't
+	// be combined with categoryId. With uncategorized=false, categoryId still applies.
+	// This is the custom category, not mercuryCategory and not a GL code.
+	Uncategorized param.Opt[bool] `query:"uncategorized,omitzero" json:"-"`
+	AccountID     []string        `query:"accountId,omitzero" format:"uuid" json:"-"`
 	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded".
 	AccountingStatus []string `query:"accountingStatus,omitzero" json:"-"`
 	CardID           []string `query:"cardId,omitzero" json:"-"`
