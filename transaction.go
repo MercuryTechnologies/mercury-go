@@ -260,7 +260,8 @@ type RelatedTransactionData struct {
 	// "AtmReimbursementReversalToAtmTransaction", "ReturnToOriginalTransaction",
 	// "OriginalTransactionToReturn", "ProvisionalCreditToReversal",
 	// "ReversalToProvisionalCredit", "MerchantRefundToOriginalCharge",
-	// "OriginalChargeToMerchantRefund".
+	// "OriginalChargeToMerchantRefund", "MercuryCreditToOriginalTransaction",
+	// "OriginalTransactionToMercuryCredit".
 	RelationKind RelatedTransactionDataRelationKind `json:"relationKind" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -310,6 +311,8 @@ const (
 	RelatedTransactionDataRelationKindReversalToProvisionalCredit               RelatedTransactionDataRelationKind = "ReversalToProvisionalCredit"
 	RelatedTransactionDataRelationKindMerchantRefundToOriginalCharge            RelatedTransactionDataRelationKind = "MerchantRefundToOriginalCharge"
 	RelatedTransactionDataRelationKindOriginalChargeToMerchantRefund            RelatedTransactionDataRelationKind = "OriginalChargeToMerchantRefund"
+	RelatedTransactionDataRelationKindMercuryCreditToOriginalTransaction        RelatedTransactionDataRelationKind = "MercuryCreditToOriginalTransaction"
+	RelatedTransactionDataRelationKindOriginalTransactionToMercuryCredit        RelatedTransactionDataRelationKind = "OriginalTransactionToMercuryCredit"
 )
 
 type Transaction struct {
