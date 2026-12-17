@@ -91,7 +91,7 @@ func (r *AutoTransferRuleGetAutoTransferRulesResponsePage) UnmarshalJSON(data []
 
 // An active auto-transfer rule.
 type AutoTransferRuleGetAutoTransferRulesResponseRule struct {
-	// The rule's ID. Editing a rule replaces it with a new version that has a new ID.
+	// The rule's ID. It stays the same when the rule is edited.
 	ID string `json:"id" api:"required" format:"uuid"`
 	// ID for a Mercury account.
 	ControlledAccountID string `json:"controlledAccountId" api:"required" format:"uuid"`
