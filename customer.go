@@ -150,19 +150,25 @@ type Customer struct {
 	Email string `json:"email" api:"required"`
 	// Name of customer.
 	Name string `json:"name" api:"required"`
+	// Whether the customer's virtual account numbers for receiving invoice payments
+	// are provisioned. Currently always @Provisioned@.
+	//
+	// Any of "Provisioning", "Provisioned", "Failed".
+	VirtualAccountProvisioned CustomerVirtualAccountProvisioned `json:"virtualAccountProvisioned" api:"required"`
 	// Customer address information for Accounts Receivable API
 	Address CustomerAddress `json:"address" api:"nullable"`
 	// The time the customer was deleted, if it was deleted.
 	DeletedAt string `json:"deletedAt" api:"nullable" format:"yyyy-mm-ddThh:MM:ssZ"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Email       respjson.Field
-		Name        respjson.Field
-		Address     respjson.Field
-		DeletedAt   respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                        respjson.Field
+		Email                     respjson.Field
+		Name                      respjson.Field
+		VirtualAccountProvisioned respjson.Field
+		Address                   respjson.Field
+		DeletedAt                 respjson.Field
+		ExtraFields               map[string]respjson.Field
+		raw                       string
 	} `json:"-"`
 }
 
@@ -171,6 +177,16 @@ func (r Customer) RawJSON() string { return r.JSON.raw }
 func (r *Customer) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// Whether the customer's virtual account numbers for receiving invoice payments
+// are provisioned. Currently always @Provisioned@.
+type CustomerVirtualAccountProvisioned string
+
+const (
+	CustomerVirtualAccountProvisionedProvisioning CustomerVirtualAccountProvisioned = "Provisioning"
+	CustomerVirtualAccountProvisionedProvisioned  CustomerVirtualAccountProvisioned = "Provisioned"
+	CustomerVirtualAccountProvisionedFailed       CustomerVirtualAccountProvisioned = "Failed"
+)
 
 // Customer address information for Accounts Receivable API
 type CustomerAddress struct {

@@ -14,7 +14,8 @@ import (
 // Read the connected accounting integration, its GL codes, classes, departments,
 // vendors, and customers, the Needs Review counts, and sync errors grouped by
 // reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-// reviewed transactions to the ERP.
+// reviewed transactions to the ERP. List the categorization rules that code future
+// transactions, and create one.
 //
 // AccountingIntegrationService contains methods and other services that help with
 // interacting with the mercury API.
@@ -35,12 +36,15 @@ func NewAccountingIntegrationService(opts ...option.RequestOption) (r Accounting
 	return
 }
 
-// Read which ERP is connected before syncing. Returns the platform (QuickBooks,
-// Xero, NetSuite, or none), onboarding status, connection health, whether it needs
-// a reconnect or a subscription renewal, whether sync is paused, and whether auto
-// sync is on and how often it runs (daily or weekly). When auto sync is on,
-// reviewed rows go out on the next run and a sync call is optional. Call this for
-// the connection, its health, or the auto sync setting.
+// Read which ERP is connected before syncing, and which ledger a categorization
+// should go to. Returns the platform (QuickBooks, Xero, NetSuite, or none),
+// onboarding status, connection health, whether it needs a reconnect or a
+// subscription renewal, whether sync is paused, whether auto sync is on and how
+// often it runs (daily or weekly), and `activeGeneralLedger` (`books`,
+// `thirdPartyErp`, or null). A Books instance can exist while a third-party ERP is
+// active. Categorize on `activeGeneralLedger`. When auto sync is on, reviewed rows
+// go out on the next run and a sync call is optional. Call this for the
+// connection, its health, the auto sync setting, or the active ledger.
 func (r *AccountingIntegrationService) Get(ctx context.Context, opts ...option.RequestOption) (res *AccountingIntegrationResponse, err error) {
 	opts = slices.Concat(r.options, opts)
 	path := "accounting/integration"

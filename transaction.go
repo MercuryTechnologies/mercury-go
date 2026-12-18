@@ -377,8 +377,24 @@ type Transaction struct {
 	// codes assigned via Mercury auto-categorization rules. Preserved for backwards
 	// compatibility.
 	GeneralLedgerCodeName string `json:"generalLedgerCodeName" api:"nullable"`
+	// likely or suggested. Only present when glCodeSource is mercurySuggestion. If you
+	// say how sure Mercury was, use this word, never a number, percentage, or score.
+	// Null for manual codes and user rules, and unless the caller can read accounting
+	// fields.
+	//
+	// Any of "likely", "suggested".
+	GlCodeConfidence TransactionGlCodeConfidence `json:"glCodeConfidence" api:"nullable"`
+	// The id recorded for the user rule that applied the GL code. Only present when
+	// glCodeSource is userRule. Name a rule only when this id matches that rule's id.
+	// The rule may since have been changed or deleted, so an id can match no current
+	// rule. Null unless the caller can read accounting fields.
+	GlCodeRuleID string `json:"glCodeRuleId" api:"nullable" format:"uuid"`
+	// ID for this transaction
+	GlCodeSimilarTransactionID string `json:"glCodeSimilarTransactionId" api:"nullable" format:"uuid"`
 	// How the GL code was applied. Null when the transaction has no GL code, and
-	// unless the caller can read accounting fields.
+	// unless the caller can read accounting fields. When it is mercurySuggestion and
+	// glCodeSimilarTransactionId is null, describe the code as "Suggested by Mercury"
+	// and do not give a reason for it.
 	//
 	// Any of "manual", "userRule", "mercurySuggestion".
 	GlCodeSource TransactionGlCodeSource `json:"glCodeSource" api:"nullable"`
@@ -431,6 +447,9 @@ type Transaction struct {
 		FailedAt                   respjson.Field
 		FeeID                      respjson.Field
 		GeneralLedgerCodeName      respjson.Field
+		GlCodeConfidence           respjson.Field
+		GlCodeRuleID               respjson.Field
+		GlCodeSimilarTransactionID respjson.Field
 		GlCodeSource               respjson.Field
 		Merchant                   respjson.Field
 		MercuryCategory            respjson.Field
@@ -454,13 +473,16 @@ func (r *Transaction) UnmarshalJSON(data []byte) error {
 // integration connected to the organization (e.g. QuickBooks, Xero, NetSuite).
 type TransactionAccountingStatus struct {
 	// Current review and sync status of the transaction. pending: not reviewed or
-	// synced yet, including transactions with no accounting activity. reviewed: marked
-	// as reviewed and ready to sync. syncing: a sync has started but not finished.
-	// synced: synced successfully. errored: the sync failed. excluded: excluded from
-	// accounting sync. When more than one applies, the first of excluded, errored,
-	// synced, syncing and reviewed wins.
+	// synced yet, including transactions with no accounting activity that can still
+	// sync. reviewed: marked as reviewed and ready to sync. syncing: a sync has
+	// started but not finished. synced: synced successfully. errored: the sync failed.
+	// excluded: excluded from accounting sync. unsyncable: not reviewed or synced, and
+	// Mercury can never sync it, such as a credit card payoff (which the integration
+	// matches through its bank feed). When more than one applies, the first of
+	// excluded, errored, synced, syncing and reviewed wins.
 	//
-	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded".
+	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded",
+	// "unsyncable".
 	Status string `json:"status" api:"required"`
 	// Where the sync failure came from. platform means the accounting platform
 	// rejected it, rutter means the sync provider reported it, mercury means an
@@ -530,8 +552,21 @@ func (r *TransactionAccountingStatus) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// likely or suggested. Only present when glCodeSource is mercurySuggestion. If you
+// say how sure Mercury was, use this word, never a number, percentage, or score.
+// Null for manual codes and user rules, and unless the caller can read accounting
+// fields.
+type TransactionGlCodeConfidence string
+
+const (
+	TransactionGlCodeConfidenceLikely    TransactionGlCodeConfidence = "likely"
+	TransactionGlCodeConfidenceSuggested TransactionGlCodeConfidence = "suggested"
+)
+
 // How the GL code was applied. Null when the transaction has no GL code, and
-// unless the caller can read accounting fields.
+// unless the caller can read accounting fields. When it is mercurySuggestion and
+// glCodeSimilarTransactionId is null, describe the code as "Suggested by Mercury"
+// and do not give a reason for it.
 type TransactionGlCodeSource string
 
 const (
@@ -672,7 +707,8 @@ type TransactionListParams struct {
 	// This is the custom category, not mercuryCategory and not a GL code.
 	Uncategorized param.Opt[bool] `query:"uncategorized,omitzero" json:"-"`
 	AccountID     []string        `query:"accountId,omitzero" format:"uuid" json:"-"`
-	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded".
+	// Any of "pending", "reviewed", "syncing", "synced", "errored", "excluded",
+	// "unsyncable".
 	AccountingStatus []string `query:"accountingStatus,omitzero" json:"-"`
 	CardID           []string `query:"cardId,omitzero" json:"-"`
 	// Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'

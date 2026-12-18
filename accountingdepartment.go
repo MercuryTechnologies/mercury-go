@@ -18,7 +18,8 @@ import (
 // Read the connected accounting integration, its GL codes, classes, departments,
 // vendors, and customers, the Needs Review counts, and sync errors grouped by
 // reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-// reviewed transactions to the ERP.
+// reviewed transactions to the ERP. List the categorization rules that code future
+// transactions, and create one.
 //
 // AccountingDepartmentService contains methods and other services that help with
 // interacting with the mercury API.

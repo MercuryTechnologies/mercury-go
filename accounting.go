@@ -19,37 +19,44 @@ type AccountingService struct {
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	GlCodes AccountingGlCodeService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	Classes AccountingClassService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	Departments AccountingDepartmentService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	Vendors AccountingVendorService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	Integration AccountingIntegrationService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	NeedsReview AccountingNeedsReviewService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
-	// reviewed transactions to the ERP.
+	// reviewed transactions to the ERP. List the categorization rules that code future
+	// transactions, and create one.
 	SyncErrors AccountingSyncErrorService
 }
 
@@ -369,17 +376,24 @@ type AccountingIntegrationResponse struct {
 	//
 	// Any of "quickbooks", "xero", "netsuite".
 	AccountingPlatform AccountingIntegrationPlatform `json:"accountingPlatform" api:"nullable"`
+	// The ledger a categorization should go to. `books` is Mercury Books.
+	// `thirdPartyErp` is a connected ERP or an uploaded chart. Null means no active
+	// ledger. A Books instance can exist while this is `thirdPartyErp`.
+	//
+	// Any of "books", "thirdPartyErp".
+	ActiveGeneralLedger AccountingIntegrationResponseActiveGeneralLedger `json:"activeGeneralLedger" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		AutoSyncCadence    respjson.Field
-		AutoSyncEnabled    respjson.Field
-		Connections        respjson.Field
-		IsConnected        respjson.Field
-		OnboardingStatus   respjson.Field
-		SyncPaused         respjson.Field
-		AccountingPlatform respjson.Field
-		ExtraFields        map[string]respjson.Field
-		raw                string
+		AutoSyncCadence     respjson.Field
+		AutoSyncEnabled     respjson.Field
+		Connections         respjson.Field
+		IsConnected         respjson.Field
+		OnboardingStatus    respjson.Field
+		SyncPaused          respjson.Field
+		AccountingPlatform  respjson.Field
+		ActiveGeneralLedger respjson.Field
+		ExtraFields         map[string]respjson.Field
+		raw                 string
 	} `json:"-"`
 }
 
@@ -388,6 +402,16 @@ func (r AccountingIntegrationResponse) RawJSON() string { return r.JSON.raw }
 func (r *AccountingIntegrationResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// The ledger a categorization should go to. `books` is Mercury Books.
+// `thirdPartyErp` is a connected ERP or an uploaded chart. Null means no active
+// ledger. A Books instance can exist while this is `thirdPartyErp`.
+type AccountingIntegrationResponseActiveGeneralLedger string
+
+const (
+	AccountingIntegrationResponseActiveGeneralLedgerBooks         AccountingIntegrationResponseActiveGeneralLedger = "books"
+	AccountingIntegrationResponseActiveGeneralLedgerThirdPartyErp AccountingIntegrationResponseActiveGeneralLedger = "thirdPartyErp"
+)
 
 // Transaction counts per Needs Review group on the Accounting page. The four
 // review groups share a 1,000-row cap on mapped accounts; unmapped-account rows
