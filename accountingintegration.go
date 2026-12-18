@@ -15,7 +15,7 @@ import (
 // vendors, and customers, the Needs Review counts, and sync errors grouped by
 // reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 // reviewed transactions to the ERP. List the categorization rules that code future
-// transactions, and create one.
+// transactions, and create one. Turn Auto-sync on or off.
 //
 // AccountingIntegrationService contains methods and other services that help with
 // interacting with the mercury API.

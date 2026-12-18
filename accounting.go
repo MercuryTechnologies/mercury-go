@@ -20,43 +20,43 @@ type AccountingService struct {
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	GlCodes AccountingGlCodeService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	Classes AccountingClassService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	Departments AccountingDepartmentService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	Vendors AccountingVendorService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	Integration AccountingIntegrationService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	NeedsReview AccountingNeedsReviewService
 	// Read the connected accounting integration, its GL codes, classes, departments,
 	// vendors, and customers, the Needs Review counts, and sync errors grouped by
 	// reason. Code a transaction, mark it reviewed, keep it out of sync, or sync
 	// reviewed transactions to the ERP. List the categorization rules that code future
-	// transactions, and create one.
+	// transactions, and create one. Turn Auto-sync on or off.
 	SyncErrors AccountingSyncErrorService
 }
 
