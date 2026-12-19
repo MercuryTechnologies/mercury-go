@@ -119,8 +119,10 @@ func (r *CardService) Get(ctx context.Context, cardID string, opts ...option.Req
 	return res, err
 }
 
-// Retrieve the full card number, expiration date, and CVC for a card. Available
-// for agentic cards only.
+// This Vault endpoint is deprecated and no longer works. Use `createCardRevealUrl`
+// (`POST /cards/{cardId}/reveal-url` on `api.mercury.com`) instead.
+//
+// Deprecated: deprecated
 func (r *CardService) Reveal(ctx context.Context, cardID string, opts ...option.RequestOption) (res *CardRevealResponse, err error) {
 	opts = slices.Concat(r.options, opts)
 	opts = append([]option.RequestOption{option.WithBaseURL("https://vault-api.mercury.com/api/v1/")}, opts...)
