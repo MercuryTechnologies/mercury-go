@@ -176,8 +176,8 @@ type Invoice struct {
 	InvoiceNumber string `json:"invoiceNumber" api:"required"`
 	// The line items for the invoice.
 	LineItems []LineItemData `json:"lineItems" api:"required"`
-	// Public slug for an invoice. Used to construct the pay page URL as well as the
-	// URL to retrieve the PDF of the invoice.
+	// The invoice's public identifier, part of its paymentPageUrl and pdfUrl. Use
+	// those fields instead of building URLs from the slug.
 	Slug string `json:"slug" api:"required"`
 	// The status of the invoice.
 	//
@@ -206,6 +206,13 @@ type Invoice struct {
 	OutstandingBalance float64 `json:"outstandingBalance" api:"nullable"`
 	// Memo for the payer of the invoice.
 	PayerMemo string `json:"payerMemo" api:"nullable"`
+	// The public page where the customer views and pays the invoice. Null for
+	// cancelled invoices.
+	PaymentPageURL string `json:"paymentPageUrl" api:"nullable"`
+	// A public link to the invoice PDF the customer sees, without the payment
+	// instructions pages. Anyone with the link can download it without authentication.
+	// Null for cancelled invoices.
+	PdfURL string `json:"pdfUrl" api:"nullable"`
 	// Purchase order number for the invoice if applicable.
 	PoNumber string `json:"poNumber" api:"nullable"`
 	// The end date for the service period this invoice covers, if applicable.
@@ -239,6 +246,8 @@ type Invoice struct {
 		InternalNote           respjson.Field
 		OutstandingBalance     respjson.Field
 		PayerMemo              respjson.Field
+		PaymentPageURL         respjson.Field
+		PdfURL                 respjson.Field
 		PoNumber               respjson.Field
 		ServicePeriodEndDate   respjson.Field
 		ServicePeriodStartDate respjson.Field
@@ -359,9 +368,8 @@ type InvoiceListResponse struct {
 	InvoiceDate time.Time `json:"invoiceDate" api:"required" format:"date"`
 	// The payer facing invoice number/identifier.
 	InvoiceNumber string `json:"invoiceNumber" api:"required"`
-	// A unique identifier used to build public URLs for this invoice. Use it to
-	// construct the payment page URL (https://app.mercury.com/pay/{slug}) or fetch the
-	// invoice PDF via /api/v1/ar/invoices/{slug}/pdf.
+	// The invoice's public identifier, part of its paymentPageUrl and pdfUrl. Use
+	// those fields instead of building URLs from the slug.
 	Slug string `json:"slug" api:"required"`
 	// The status of the invoice.
 	//
@@ -390,6 +398,13 @@ type InvoiceListResponse struct {
 	OutstandingBalance float64 `json:"outstandingBalance" api:"nullable"`
 	// Memo for the payer of the invoice.
 	PayerMemo string `json:"payerMemo" api:"nullable"`
+	// The public page where the customer views and pays the invoice. Null for
+	// cancelled invoices.
+	PaymentPageURL string `json:"paymentPageUrl" api:"nullable"`
+	// A public link to the invoice PDF the customer sees, without the payment
+	// instructions pages. Anyone with the link can download it without authentication.
+	// Null for cancelled invoices.
+	PdfURL string `json:"pdfUrl" api:"nullable"`
 	// Purchase order number for the invoice if applicable.
 	PoNumber string `json:"poNumber" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -416,6 +431,8 @@ type InvoiceListResponse struct {
 		InternalNote         respjson.Field
 		OutstandingBalance   respjson.Field
 		PayerMemo            respjson.Field
+		PaymentPageURL       respjson.Field
+		PdfURL               respjson.Field
 		PoNumber             respjson.Field
 		ExtraFields          map[string]respjson.Field
 		raw                  string
