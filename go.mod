@@ -5,6 +5,7 @@ go 1.22
 require (
 	github.com/tidwall/gjson v1.18.0
 	github.com/tidwall/sjson v1.2.5
+	pgregory.net/rapid v1.2.0
 )
 
 require (
