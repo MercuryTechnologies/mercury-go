@@ -519,8 +519,9 @@ func (r *InvoiceGetPaymentsResponsePayment) UnmarshalJSON(data []byte) error {
 type InvoiceGetPaymentsResponsePaymentCardCharge struct {
 	// The brand of the card that was charged.
 	//
-	// Any of "amex", "cartesBancaires", "diners", "discover", "eftposAu", "girocard",
-	// "jaywan", "jcb", "link", "mastercard", "troy", "unionpay", "visa", "unknown".
+	// Any of "amex", "cartesBancaires", "diners", "discover", "eftposAu", "elo",
+	// "girocard", "jaywan", "jcb", "link", "mastercard", "troy", "unionpay", "visa",
+	// "unknown".
 	Brand string `json:"brand" api:"required"`
 	// The last 4 digits of the card that was charged.
 	Last4 string `json:"last4" api:"required"`

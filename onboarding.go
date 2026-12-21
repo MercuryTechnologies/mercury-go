@@ -39,7 +39,11 @@ func NewOnboardingService(opts ...option.RequestOption) (r OnboardingService) {
 // Submit onboarding data to prefill a Mercury business banking or formation
 // application, and get back a signup link for the applicant. Needs no API key. The
 // partner is set by the server. Accepts the same onboarding data as the partner
-// API, including documents; no invite email is sent.
+// API, including documents; no invite email is sent. `applicationKind` alone
+// selects the application: `onboardingData.applicationType` `FormationApplication`
+// is rejected even though the shared schema lists it. A business banking
+// application ignores `founderVesting` and `beneficialOwners[].vestingStartDate`
+// and does not store them; a malformed value is still rejected.
 func (r *OnboardingService) Apply(ctx context.Context, body OnboardingApplyParams, opts ...option.RequestOption) (res *SubmitOnboardingDataResponse, err error) {
 	var preClientOpts = []option.RequestOption{requestconfig.WithSecurity(requestconfig.Security{})}
 	opts = slices.Concat(preClientOpts, r.options, opts)
@@ -53,6 +57,7 @@ type ApplicationType string
 const (
 	ApplicationTypePendingEinApplication ApplicationType = "PendingEINApplication"
 	ApplicationTypeDefaultApplication    ApplicationType = "DefaultApplication"
+	ApplicationTypeFormationApplication  ApplicationType = "FormationApplication"
 )
 
 // Beneficial Owner's Information Gathered From The Onboarding API
@@ -87,6 +92,10 @@ type BeneficialOwnerParam struct {
 	Region param.Opt[string] `json:"region,omitzero"`
 	// State or Region of Beneficial Owner's address (Deprecated)
 	State param.Opt[string] `json:"state,omitzero"`
+	// The day this founder's shares start vesting, for a formation application.
+	// Omitted means the shares start vesting on the formation date. Other applications
+	// ignore a valid date and don't store it; an invalid date is still rejected.
+	VestingStartDate param.Opt[time.Time] `json:"vestingStartDate,omitzero" format:"date"`
 	// Beneficial Owner's Citizenship Status
 	//
 	// Any of "USCitizen", "USResident", "NonResident".
@@ -287,17 +296,29 @@ func (r *OnboardingDataAboutParam) UnmarshalJSON(data []byte) error {
 
 // The properties BeneficialOwners, Partner are required.
 type SubmitOnboardingDataParams struct {
-	BeneficialOwners []BeneficialOwnerParam   `json:"beneficialOwners,omitzero" api:"required"`
-	Partner          string                   `json:"partner" api:"required"`
-	InviteEmail      param.Opt[string]        `json:"inviteEmail,omitzero"`
-	WebhookURL       param.Opt[string]        `json:"webhookURL,omitzero"`
-	About            OnboardingDataAboutParam `json:"about,omitzero"`
-	// Any of "PendingEINApplication", "DefaultApplication".
-	ApplicationType         ApplicationType             `json:"applicationType,omitzero"`
-	BusinessContactDetails  BusinessContactDetailsParam `json:"businessContactDetails,omitzero"`
-	BusinessLegalAddress    BusinessAddressParam        `json:"businessLegalAddress,omitzero"`
-	BusinessPhysicalAddress BusinessAddressParam        `json:"businessPhysicalAddress,omitzero"`
-	FormationDetails        FormationDetailsParam       `json:"formationDetails,omitzero"`
+	BeneficialOwners []BeneficialOwnerParam `json:"beneficialOwners,omitzero" api:"required"`
+	Partner          string                 `json:"partner" api:"required"`
+	InviteEmail      param.Opt[string]      `json:"inviteEmail,omitzero"`
+	WebhookURL       param.Opt[string]      `json:"webhookURL,omitzero"`
+	// The founders' vesting schedule, for a formation application. An omitted field
+	// keeps Mercury's standard terms. Other applications ignore valid values and don't
+	// store them; invalid values are still rejected.
+	FounderVesting SubmitOnboardingDataParamsFounderVesting `json:"founderVesting,omitzero"`
+	About          OnboardingDataAboutParam                 `json:"about,omitzero"`
+	// The application to prefill. `FormationApplication` is accepted only by the API
+	// key authenticated v2 endpoint; the Stripe App and agent endpoints reject it, and
+	// the agent endpoint selects a formation application with `applicationKind`.
+	//
+	// Any of "PendingEINApplication", "DefaultApplication", "FormationApplication".
+	ApplicationType        ApplicationType             `json:"applicationType,omitzero"`
+	BusinessContactDetails BusinessContactDetailsParam `json:"businessContactDetails,omitzero"`
+	// The company's legal address. A v2 `FormationApplication` ignores a valid address
+	// and doesn't store it.
+	BusinessLegalAddress    BusinessAddressParam `json:"businessLegalAddress,omitzero"`
+	BusinessPhysicalAddress BusinessAddressParam `json:"businessPhysicalAddress,omitzero"`
+	// An existing company's details, EIN and documents. A v2 `FormationApplication`
+	// ignores valid details and doesn't store or upload them.
+	FormationDetails FormationDetailsParam `json:"formationDetails,omitzero"`
 	paramObj
 }
 
@@ -307,6 +328,34 @@ func (r SubmitOnboardingDataParams) MarshalJSON() (data []byte, err error) {
 }
 func (r *SubmitOnboardingDataParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
+}
+
+// The founders' vesting schedule, for a formation application. An omitted field
+// keeps Mercury's standard terms. Other applications ignore valid values and don't
+// store them; invalid values are still rejected.
+type SubmitOnboardingDataParamsFounderVesting struct {
+	// Any of "fourYears", "fiveYears", "sixYears".
+	VestingPeriod string `json:"vestingPeriod,omitzero"`
+	// Any of "oneYear", "none".
+	VestingPeriodCliff string `json:"vestingPeriodCliff,omitzero"`
+	paramObj
+}
+
+func (r SubmitOnboardingDataParamsFounderVesting) MarshalJSON() (data []byte, err error) {
+	type shadow SubmitOnboardingDataParamsFounderVesting
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *SubmitOnboardingDataParamsFounderVesting) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func init() {
+	apijson.RegisterFieldValidator[SubmitOnboardingDataParamsFounderVesting](
+		"vestingPeriod", "fourYears", "fiveYears", "sixYears",
+	)
+	apijson.RegisterFieldValidator[SubmitOnboardingDataParamsFounderVesting](
+		"vestingPeriodCliff", "oneYear", "none",
+	)
 }
 
 type SubmitOnboardingDataResponse struct {

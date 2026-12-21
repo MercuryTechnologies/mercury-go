@@ -51,6 +51,7 @@ func TestOnboardingApplyWithOptionalParams(t *testing.T) {
 				Region:             mercury.String("region"),
 				SocialProfileLinks: []string{"x"},
 				State:              mercury.String("state"),
+				VestingStartDate:   mercury.Time(time.Now()),
 			}},
 			Partner: "x",
 			About: mercury.OnboardingDataAboutParam{
@@ -96,6 +97,10 @@ func TestOnboardingApplyWithOptionalParams(t *testing.T) {
 				ForeignBusinessNumber:     mercury.String("x"),
 				FormationDocumentFileBlob: mercury.String("12-3456789"),
 				FormationDocumentType:     mercury.FormationDetailsFormationDocumentTypeArticlesOfIncorporation,
+			},
+			FounderVesting: mercury.SubmitOnboardingDataParamsFounderVesting{
+				VestingPeriod:      "fourYears",
+				VestingPeriodCliff: "oneYear",
 			},
 			InviteEmail: mercury.String("inviteEmail"),
 			WebhookURL:  mercury.String("webhookURL"),
