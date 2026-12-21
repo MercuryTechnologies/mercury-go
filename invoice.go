@@ -151,6 +151,9 @@ type Invoice struct {
 	ACHDebitEnabled bool `json:"achDebitEnabled" api:"required"`
 	// The total amount of the invoice line items plus taxes.
 	Amount float64 `json:"amount" api:"required"`
+	// Whether automated payment reminders are sent for the invoice (1 week before, 1
+	// day before, 1 day after, and 1 week after the due date).
+	AutoRemindersEnabled bool `json:"autoRemindersEnabled" api:"required"`
 	// Emails to be CCed on invoice notifications/reminders.
 	CcEmails []string `json:"ccEmails" api:"required"`
 	// The timestamp when the invoice was created.
@@ -226,6 +229,7 @@ type Invoice struct {
 		ID                     respjson.Field
 		ACHDebitEnabled        respjson.Field
 		Amount                 respjson.Field
+		AutoRemindersEnabled   respjson.Field
 		CcEmails               respjson.Field
 		CreatedAt              respjson.Field
 		CreditCardEnabled      respjson.Field
@@ -626,6 +630,10 @@ type InvoiceNewParams struct {
 	// routing number for the destination account or use virtual account numbers
 	// instead. Virtual accounts are safer and are preferred in most cases.
 	UseRealAccountNumber bool `json:"useRealAccountNumber" api:"required"`
+	// Whether automated payment reminders are sent to the payer (1 week before, 1 day
+	// before, 1 day after, and 1 week after the due date). If omitted, defaults to the
+	// organization's automatic reminders setting in its invoicing settings.
+	AutoRemindersEnabled param.Opt[bool] `json:"autoRemindersEnabled,omitzero"`
 	// ISO 4217 currency code for the invoice. Defaults to USD if not provided.
 	CurrencyCode param.Opt[string] `json:"currencyCode,omitzero"`
 	// Internal note for the invoice, visible by users in the organization but not
@@ -690,6 +698,10 @@ type InvoiceUpdateParams struct {
 	// routing number for the destination account or use virtual account numbers
 	// instead.
 	UseRealAccountNumber bool `json:"useRealAccountNumber" api:"required"`
+	// Whether automated payment reminders are sent to the payer (1 week before, 1 day
+	// before, 1 day after, and 1 week after the due date). If omitted, the invoice
+	// keeps its current setting.
+	AutoRemindersEnabled param.Opt[bool] `json:"autoRemindersEnabled,omitzero"`
 	// Internal note for the invoice, visible by users in the organization but not
 	// visible to payers.
 	InternalNote param.Opt[string] `json:"internalNote,omitzero"`
