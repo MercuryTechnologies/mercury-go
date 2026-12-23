@@ -25,6 +25,8 @@ type SpendService struct {
 	// (Our Proprietary Rights) and 3.2 (Third-Party AI and Connected Services) of the
 	// [Terms of Use](https://mercury.com/legal/terms).
 	Reimbursements SpendReimbursementService
+	// Manage Spend Management card and limit increase requests
+	Requests SpendRequestService
 }
 
 // NewSpendService generates a new service that applies the given options to each
@@ -36,5 +38,6 @@ func NewSpendService(opts ...option.RequestOption) (r SpendService) {
 	r.Budgets = NewSpendBudgetService(opts...)
 	r.Receipts = NewSpendReceiptService(opts...)
 	r.Reimbursements = NewSpendReimbursementService(opts...)
+	r.Requests = NewSpendRequestService(opts...)
 	return
 }
