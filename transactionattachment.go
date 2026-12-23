@@ -55,6 +55,40 @@ func (r *TransactionAttachmentService) Attach(ctx context.Context, transactionID
 	return err
 }
 
+// Remove a receipt attachment from a transaction, whether attached manually or
+// auto-matched. Only the member who owns the attachment can remove it; admins
+// cannot remove another member's receipt. To correct a wrongly attached receipt,
+// remove it here, then upload a new file with createAttachmentUploadUrl and attach
+// it with attachUploadToTransaction (reattaching the same attachmentId to this
+// transaction returns 409 while another transaction still links it, or 404 once
+// its last link is removed). Removing the last qualifying receipt rechecks the
+// transaction's receipt requirement and can reopen a receipt task. Links to other
+// transactions stay intact, the stored file is retained, and the attachment record
+// is soft-deleted only after its last active link is removed. On getReceipt, match
+// history keeps status `matched` and `matchedTransactionId` while
+// `matchedAttachmentId` is omitted; a manual Gmail scan can match it again.
+// Removal does not undo an accounting export. Repeating a removal that already
+// succeeded returns 404 and leaves state unchanged; after an ambiguous response,
+// reread the transaction (scoped tokens also need `transactions:read`) before
+// assuming success. The token needs the `transactions:update` scope or Read and
+// Write access (`receipts:manage` alone is insufficient) and transaction edit
+// access.
+func (r *TransactionAttachmentService) Detach(ctx context.Context, attachmentID string, body TransactionAttachmentDetachParams, opts ...option.RequestOption) (err error) {
+	opts = slices.Concat(r.options, opts)
+	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
+	if body.TransactionID == "" {
+		err = errors.New("missing required transactionId parameter")
+		return err
+	}
+	if attachmentID == "" {
+		err = errors.New("missing required attachmentId parameter")
+		return err
+	}
+	path := fmt.Sprintf("transaction/%s/attachments/%s", body.TransactionID, attachmentID)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, nil, opts...)
+	return err
+}
+
 type TransactionAttachment struct {
 	// Any of "checkImage", "receipt", "other".
 	AttachmentType TransactionAttachmentAttachmentType `json:"attachmentType" api:"required"`
@@ -123,3 +157,10 @@ const (
 	TransactionAttachmentAttachParamsAttachmentTypeBill    TransactionAttachmentAttachParamsAttachmentType = "bill"
 	TransactionAttachmentAttachParamsAttachmentTypeOther   TransactionAttachmentAttachParamsAttachmentType = "other"
 )
+
+type TransactionAttachmentDetachParams struct {
+	// ID of the transaction to remove the receipt from. Use the transaction's `id`, or
+	// `matchedTransactionId` paired with `matchedAttachmentId` from getReceipt.
+	TransactionID string `path:"transactionId" api:"required" format:"uuid" json:"-"`
+	paramObj
+}

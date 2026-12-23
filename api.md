@@ -507,6 +507,7 @@ Response Types:
 Methods:
 
 - <code title="post /transaction/{transactionId}/attachments">client.Transactions.Attachments.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#TransactionAttachmentService.Attach">Attach</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, transactionID <a href="https://pkg.go.dev/builtin#string">string</a>, body <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#TransactionAttachmentAttachParams">TransactionAttachmentAttachParams</a>) <a href="https://pkg.go.dev/builtin#error">error</a></code>
+- <code title="delete /transaction/{transactionId}/attachments/{attachmentId}">client.Transactions.Attachments.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#TransactionAttachmentService.Detach">Detach</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, attachmentID <a href="https://pkg.go.dev/builtin#string">string</a>, body <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#TransactionAttachmentDetachParams">TransactionAttachmentDetachParams</a>) <a href="https://pkg.go.dev/builtin#error">error</a></code>
 
 # Onboarding
 
