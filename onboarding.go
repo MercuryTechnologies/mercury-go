@@ -39,11 +39,17 @@ func NewOnboardingService(opts ...option.RequestOption) (r OnboardingService) {
 // Submit onboarding data to prefill a Mercury business banking or formation
 // application, and get back a signup link for the applicant. Needs no API key. The
 // partner is set by the server. Accepts the same onboarding data as the partner
-// API, including documents; no invite email is sent. `applicationKind` alone
-// selects the application: `onboardingData.applicationType` `FormationApplication`
-// is rejected even though the shared schema lists it. A business banking
-// application ignores `founderVesting` and `beneficialOwners[].vestingStartDate`
-// and does not store them; a malformed value is still rejected.
+// API, including documents; no invite email is sent. For both `businessBanking`
+// and `formation`, supplied answers to questions in the
+// `GET /onboarding/questions` catalogue must satisfy its `answerSchema` for the
+// same `applicationKind`, or the request is rejected with 400
+// `invalid_onboarding_data`; the exception is that for `businessBanking`,
+// `onboardingData.formationDetails.federalEin` also accepts `Pending` and null.
+// `applicationKind` alone selects the application:
+// `onboardingData.applicationType` `FormationApplication` is rejected even though
+// the shared schema lists it. A business banking application ignores
+// `founderVesting` and `beneficialOwners[].vestingStartDate` and does not store
+// them; a malformed value is still rejected.
 func (r *OnboardingService) Apply(ctx context.Context, body OnboardingApplyParams, opts ...option.RequestOption) (res *SubmitOnboardingDataResponse, err error) {
 	var preClientOpts = []option.RequestOption{requestconfig.WithSecurity(requestconfig.Security{})}
 	opts = slices.Concat(preClientOpts, r.options, opts)
