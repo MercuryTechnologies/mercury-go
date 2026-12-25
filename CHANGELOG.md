@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.20.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.19.0...v0.20.0) (2026-12-25)
+
+
+### Features
+
+* **stainless:** add spend.requests resource ([1665ab7](https://github.com/MercuryTechnologies/mercury-go/commit/1665ab7a3ef9627cc9582deac48a27c842ecd855))
+* **stainless:** add transactions.attachments.detach ([fc8e222](https://github.com/MercuryTechnologies/mercury-go/commit/fc8e222fbe5af0af30bfe5df60e76c53aaef3da3))
+
+
+### Chores
+
+* sync specs from MWB@v2026.12.15.87908+15b019f ([9203c17](https://github.com/MercuryTechnologies/mercury-go/commit/9203c17049d82f06bbf9604ef2843551965cafff))
+* sync specs from MWB@v2026.12.15.87935+ec5750c ([67fb70c](https://github.com/MercuryTechnologies/mercury-go/commit/67fb70c8f9a9109c31235fce25bfba7c46f672fd))
+* sync specs from MWB@v2026.12.16.88322+ad9855c ([e320ec8](https://github.com/MercuryTechnologies/mercury-go/commit/e320ec8c8dc681fe2b5b8b37533fd6c7b5442f1a))
+* sync specs from MWB@v2026.12.17.88468+523e0d4 ([ecff218](https://github.com/MercuryTechnologies/mercury-go/commit/ecff2186b270675fa769669986dacc9d11c223d8))
+* sync specs from MWB@v2026.12.18.88765+bc7cd5d ([5dd7d52](https://github.com/MercuryTechnologies/mercury-go/commit/5dd7d521582274bc696e592467e4a05902e3cde0))
+* sync specs from MWB@v2026.12.18.88781+5bad63d ([3d1ec80](https://github.com/MercuryTechnologies/mercury-go/commit/3d1ec8044892660a38832d97b95ad8c5d642baf6))
+* sync specs from MWB@v2026.12.18.89049+5f94057 ([328b32e](https://github.com/MercuryTechnologies/mercury-go/commit/328b32ea31eeddb5e733895bf34c9daf53c49b11))
+* sync specs from MWB@v2026.12.19.89077+e0363e3 ([fc49595](https://github.com/MercuryTechnologies/mercury-go/commit/fc49595e8fe67549dca77d97dd09379f364a66f2))
+* sync specs from MWB@v2026.12.21.89152+3b9afd1 ([2e712b3](https://github.com/MercuryTechnologies/mercury-go/commit/2e712b3dd5f82c1355ab5a8a5e6facac3c1fb713))
+* sync specs from MWB@v2026.12.21.89182+d019523 ([42d08f3](https://github.com/MercuryTechnologies/mercury-go/commit/42d08f3659014ad034d2d2e18e650a85d9a71391))
+* sync specs from MWB@v2026.12.21.89212+416b907 ([fb36644](https://github.com/MercuryTechnologies/mercury-go/commit/fb366449ac3e111ef05cc1fe31e06ab24be68ebf))
+* sync specs from MWB@v2026.12.23.89668+fc98a6d ([36e40fa](https://github.com/MercuryTechnologies/mercury-go/commit/36e40fa2342c0014ab20ade0f81da6f99a02160d))
+
 ## [0.19.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.18.0...v0.19.0) (2026-12-15)
 
 
