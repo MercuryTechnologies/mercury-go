@@ -32,6 +32,7 @@ func TestSpendReimbursementNewWithOptionalParams(t *testing.T) {
 		Currency:       "currency",
 		DatePaidFor:    time.Now(),
 		MerchantName:   "x",
+		AttachmentIDs:  []string{"182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"},
 		CategoryID:     mercury.String("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),
 		Notes:          mercury.String("x"),
 		IdempotencyKey: mercury.String("Idempotency-Key"),

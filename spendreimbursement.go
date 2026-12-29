@@ -48,6 +48,12 @@ func NewSpendReimbursementService(opts ...option.RequestOption) (r SpendReimburs
 
 // Submit a new reimbursement as the token's user. Only that user can edit or
 // cancel it. Returns the new reimbursement id.
+//
+// To attach receipts, request an upload URL for each file with
+// createAttachmentUploadUrl (which requires the `transactions:update` scope or
+// Read and Write access), upload the file, then pass each `attachmentId` in
+// `attachmentIds`. An organization’s policy can require a receipt and block a
+// reimbursement without one with a 422.
 func (r *SpendReimbursementService) New(ctx context.Context, params SpendReimbursementNewParams, opts ...option.RequestOption) (res *ReimbursementIDResponse, err error) {
 	if !param.IsOmitted(params.IdempotencyKey) {
 		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
@@ -59,7 +65,7 @@ func (r *SpendReimbursementService) New(ctx context.Context, params SpendReimbur
 }
 
 // Replace the fields of an existing reimbursement. Only reimbursements still in
-// review can be edited.
+// review can be edited. Existing attachments are kept.
 func (r *SpendReimbursementService) Update(ctx context.Context, reimbursementID string, params SpendReimbursementUpdateParams, opts ...option.RequestOption) (res *ReimbursementIDResponse, err error) {
 	if !param.IsOmitted(params.IdempotencyKey) {
 		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
@@ -595,6 +601,9 @@ type SpendReimbursementNewParams struct {
 	CategoryID     param.Opt[string] `json:"categoryId,omitzero" format:"uuid"`
 	Notes          param.Opt[string] `json:"notes,omitzero"`
 	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
+	// Receipt files, in the order to show them: up to 10 `attachmentId` values from
+	// createAttachmentUploadUrl. Upload each file first. Omit for no attachments.
+	AttachmentIDs []string `json:"attachmentIds,omitzero" format:"uuid"`
 	paramObj
 }
 
