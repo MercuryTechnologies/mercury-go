@@ -675,9 +675,10 @@ type TransactionListParams struct {
 	// UUID of a custom category. Can be returned from /categories endpoint.
 	CategoryID param.Opt[string] `query:"categoryId,omitzero" json:"-"`
 	// Latest createdAt date to filter for. If it’s not provided, it defaults to
-	// current day. Format: YYYY-MM-DD or an ISO 8601 string. Please note that your
-	// Mercury transactions on your Dashboard might have their postedAt date displayed,
-	// as opposed to createdAt
+	// current day. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric
+	// timezone offset such as -05:00 (URL-encode + as %2B in query strings). Please
+	// note that your Mercury transactions on your Dashboard might have their postedAt
+	// date displayed, as opposed to createdAt
 	End param.Opt[string] `query:"end,omitzero" json:"-"`
 	// The ID of the transaction to end the page before (exclusive). When provided,
 	// results will end just before this ID and work backwards. Use this for reverse
@@ -685,19 +686,22 @@ type TransactionListParams struct {
 	EndBefore param.Opt[string] `query:"end_before,omitzero" format:"uuid" json:"-"`
 	// Maximum number of results to return. Allowed range: 1 to 1000. Defaults to 1000
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
-	// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
-	MercuryCategory param.Opt[string] `query:"mercuryCategory,omitzero" json:"-"`
-	// Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string
+	// Latest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 timestamp
+	// with Z or a numeric timezone offset such as -05:00 (URL-encode + as %2B in query
+	// strings).
 	PostedEnd param.Opt[string] `query:"postedEnd,omitzero" json:"-"`
-	// Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601 string
+	// Earliest postedAt date to filter for. Format: YYYY-MM-DD or an ISO 8601
+	// timestamp with Z or a numeric timezone offset such as -05:00 (URL-encode + as
+	// %2B in query strings).
 	PostedStart param.Opt[string] `query:"postedStart,omitzero" json:"-"`
 	// Search term to look for in transaction descriptions, notes, recipient memos, and
 	// counterparty names.
 	Search param.Opt[string] `query:"search,omitzero" json:"-"`
 	// Earliest createdAt date to filter for. If not provided, it defaults to the date
-	// of your first transaction. Format: YYYY-MM-DD or an ISO 8601 string. Please note
-	// that your Mercury transactions on your Dashboard might have their postedAt date
-	// displayed, as opposed to createdAt
+	// of your first transaction. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or
+	// a numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).
+	// Please note that your Mercury transactions on your Dashboard might have their
+	// postedAt date displayed, as opposed to createdAt
 	Start param.Opt[string] `query:"start,omitzero" json:"-"`
 	// The ID of the transaction to start the page after (exclusive). When provided,
 	// results will begin with the transaction immediately following this ID. Use this
@@ -719,6 +723,18 @@ type TransactionListParams struct {
 	// "unsyncable".
 	AccountingStatus []string `query:"accountingStatus,omitzero" json:"-"`
 	CardID           []string `query:"cardId,omitzero" json:"-"`
+	// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
+	//
+	// Any of "Other", "Advertising", "Airlines", "AlcoholAndBars",
+	// "BooksAndNewspaper", "CarRental", "Charity", "Clothing", "Conferences",
+	// "Education", "Electronics", "Entertainment", "FacilitiesExpenses", "Fees",
+	// "FoodDelivery", "FuelAndGas", "Gambling", "GovernmentServices", "Grocery",
+	// "GroundTransportation", "Insurance", "InternetAndTelephone", "Legal", "Lodging",
+	// "Medical", "Memberships", "OfficeSupplies", "OtherTravel", "Parking",
+	// "Political", "ProfessionalServices", "Restaurants", "Retail",
+	// "RideshareAndTaxis", "Shipping", "Software", "Taxes", "Utilities",
+	// "VehicleExpenses".
+	MercuryCategory TransactionListParamsMercuryCategory `query:"mercuryCategory,omitzero" json:"-"`
 	// Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'
 	//
 	// Any of "asc", "desc".
@@ -744,6 +760,51 @@ func (r TransactionListParams) URLQuery() (v url.Values, err error) {
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }
+
+// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
+type TransactionListParamsMercuryCategory string
+
+const (
+	TransactionListParamsMercuryCategoryOther                TransactionListParamsMercuryCategory = "Other"
+	TransactionListParamsMercuryCategoryAdvertising          TransactionListParamsMercuryCategory = "Advertising"
+	TransactionListParamsMercuryCategoryAirlines             TransactionListParamsMercuryCategory = "Airlines"
+	TransactionListParamsMercuryCategoryAlcoholAndBars       TransactionListParamsMercuryCategory = "AlcoholAndBars"
+	TransactionListParamsMercuryCategoryBooksAndNewspaper    TransactionListParamsMercuryCategory = "BooksAndNewspaper"
+	TransactionListParamsMercuryCategoryCarRental            TransactionListParamsMercuryCategory = "CarRental"
+	TransactionListParamsMercuryCategoryCharity              TransactionListParamsMercuryCategory = "Charity"
+	TransactionListParamsMercuryCategoryClothing             TransactionListParamsMercuryCategory = "Clothing"
+	TransactionListParamsMercuryCategoryConferences          TransactionListParamsMercuryCategory = "Conferences"
+	TransactionListParamsMercuryCategoryEducation            TransactionListParamsMercuryCategory = "Education"
+	TransactionListParamsMercuryCategoryElectronics          TransactionListParamsMercuryCategory = "Electronics"
+	TransactionListParamsMercuryCategoryEntertainment        TransactionListParamsMercuryCategory = "Entertainment"
+	TransactionListParamsMercuryCategoryFacilitiesExpenses   TransactionListParamsMercuryCategory = "FacilitiesExpenses"
+	TransactionListParamsMercuryCategoryFees                 TransactionListParamsMercuryCategory = "Fees"
+	TransactionListParamsMercuryCategoryFoodDelivery         TransactionListParamsMercuryCategory = "FoodDelivery"
+	TransactionListParamsMercuryCategoryFuelAndGas           TransactionListParamsMercuryCategory = "FuelAndGas"
+	TransactionListParamsMercuryCategoryGambling             TransactionListParamsMercuryCategory = "Gambling"
+	TransactionListParamsMercuryCategoryGovernmentServices   TransactionListParamsMercuryCategory = "GovernmentServices"
+	TransactionListParamsMercuryCategoryGrocery              TransactionListParamsMercuryCategory = "Grocery"
+	TransactionListParamsMercuryCategoryGroundTransportation TransactionListParamsMercuryCategory = "GroundTransportation"
+	TransactionListParamsMercuryCategoryInsurance            TransactionListParamsMercuryCategory = "Insurance"
+	TransactionListParamsMercuryCategoryInternetAndTelephone TransactionListParamsMercuryCategory = "InternetAndTelephone"
+	TransactionListParamsMercuryCategoryLegal                TransactionListParamsMercuryCategory = "Legal"
+	TransactionListParamsMercuryCategoryLodging              TransactionListParamsMercuryCategory = "Lodging"
+	TransactionListParamsMercuryCategoryMedical              TransactionListParamsMercuryCategory = "Medical"
+	TransactionListParamsMercuryCategoryMemberships          TransactionListParamsMercuryCategory = "Memberships"
+	TransactionListParamsMercuryCategoryOfficeSupplies       TransactionListParamsMercuryCategory = "OfficeSupplies"
+	TransactionListParamsMercuryCategoryOtherTravel          TransactionListParamsMercuryCategory = "OtherTravel"
+	TransactionListParamsMercuryCategoryParking              TransactionListParamsMercuryCategory = "Parking"
+	TransactionListParamsMercuryCategoryPolitical            TransactionListParamsMercuryCategory = "Political"
+	TransactionListParamsMercuryCategoryProfessionalServices TransactionListParamsMercuryCategory = "ProfessionalServices"
+	TransactionListParamsMercuryCategoryRestaurants          TransactionListParamsMercuryCategory = "Restaurants"
+	TransactionListParamsMercuryCategoryRetail               TransactionListParamsMercuryCategory = "Retail"
+	TransactionListParamsMercuryCategoryRideshareAndTaxis    TransactionListParamsMercuryCategory = "RideshareAndTaxis"
+	TransactionListParamsMercuryCategoryShipping             TransactionListParamsMercuryCategory = "Shipping"
+	TransactionListParamsMercuryCategorySoftware             TransactionListParamsMercuryCategory = "Software"
+	TransactionListParamsMercuryCategoryTaxes                TransactionListParamsMercuryCategory = "Taxes"
+	TransactionListParamsMercuryCategoryUtilities            TransactionListParamsMercuryCategory = "Utilities"
+	TransactionListParamsMercuryCategoryVehicleExpenses      TransactionListParamsMercuryCategory = "VehicleExpenses"
+)
 
 // Sort order. Can be 'asc' or 'desc'. Defaults to 'asc'
 type TransactionListParamsOrder string

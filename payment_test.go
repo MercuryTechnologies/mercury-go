@@ -168,7 +168,7 @@ func TestPaymentGetTransactionsWithOptionalParams(t *testing.T) {
 			CategoryID:      mercury.String("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),
 			End:             mercury.String("end"),
 			Limit:           mercury.Int(1),
-			MercuryCategory: mercury.String("mercuryCategory"),
+			MercuryCategory: mercury.PaymentGetTransactionsParamsMercuryCategoryOther,
 			Offset:          mercury.Int(0),
 			Order:           mercury.PaymentGetTransactionsParamsOrderAsc,
 			RequestID:       mercury.String("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),

@@ -64,7 +64,7 @@ func TestTransactionListWithOptionalParams(t *testing.T) {
 		End:              mercury.String("end"),
 		EndBefore:        mercury.String("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),
 		Limit:            mercury.Int(1),
-		MercuryCategory:  mercury.String("mercuryCategory"),
+		MercuryCategory:  mercury.TransactionListParamsMercuryCategoryOther,
 		Order:            mercury.TransactionListParamsOrderAsc,
 		PostedEnd:        mercury.String("postedEnd"),
 		PostedStart:      mercury.String("postedStart"),

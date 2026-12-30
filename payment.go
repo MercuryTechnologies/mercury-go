@@ -459,12 +459,11 @@ type PaymentGetTransactionsParams struct {
 	// UUID of a custom category. Can be returned from /categories endpoint.
 	CategoryID param.Opt[string] `query:"categoryId,omitzero" format:"uuid" json:"-"`
 	// Latest date to filter transactions. If not provided, defaults to the current
-	// date. Format: YYYY-MM-DD or ISO 8601 string
+	// date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a numeric timezone
+	// offset such as -05:00 (URL-encode + as %2B in query strings).
 	End param.Opt[string] `query:"end,omitzero" json:"-"`
 	// Maximum number of results to return. Allowed range: 1 to 1000. Defaults to 1000
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
-	// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
-	MercuryCategory param.Opt[string] `query:"mercuryCategory,omitzero" json:"-"`
 	// Number of results to skip for pagination
 	Offset param.Opt[int64] `query:"offset,omitzero" json:"-"`
 	// ID returned from /account/:id/request-send-money
@@ -473,8 +472,21 @@ type PaymentGetTransactionsParams struct {
 	// counterparty name
 	Search param.Opt[string] `query:"search,omitzero" json:"-"`
 	// Earliest date to filter transactions. If not provided, defaults to 30 days
-	// before the current date. Format: YYYY-MM-DD or ISO 8601 string
+	// before the current date. Format: YYYY-MM-DD or an ISO 8601 timestamp with Z or a
+	// numeric timezone offset such as -05:00 (URL-encode + as %2B in query strings).
 	Start param.Opt[string] `query:"start,omitzero" json:"-"`
+	// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
+	//
+	// Any of "Other", "Advertising", "Airlines", "AlcoholAndBars",
+	// "BooksAndNewspaper", "CarRental", "Charity", "Clothing", "Conferences",
+	// "Education", "Electronics", "Entertainment", "FacilitiesExpenses", "Fees",
+	// "FoodDelivery", "FuelAndGas", "Gambling", "GovernmentServices", "Grocery",
+	// "GroundTransportation", "Insurance", "InternetAndTelephone", "Legal", "Lodging",
+	// "Medical", "Memberships", "OfficeSupplies", "OtherTravel", "Parking",
+	// "Political", "ProfessionalServices", "Restaurants", "Retail",
+	// "RideshareAndTaxis", "Shipping", "Software", "Taxes", "Utilities",
+	// "VehicleExpenses".
+	MercuryCategory PaymentGetTransactionsParamsMercuryCategory `query:"mercuryCategory,omitzero" json:"-"`
 	// Sort order. Can be 'asc' or 'desc'. Defaults to 'desc'
 	//
 	// Any of "asc", "desc".
@@ -492,6 +504,51 @@ func (r PaymentGetTransactionsParams) URLQuery() (v url.Values, err error) {
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }
+
+// Name of mercuryCategory you want to filter on. Merchant Type in the UI.
+type PaymentGetTransactionsParamsMercuryCategory string
+
+const (
+	PaymentGetTransactionsParamsMercuryCategoryOther                PaymentGetTransactionsParamsMercuryCategory = "Other"
+	PaymentGetTransactionsParamsMercuryCategoryAdvertising          PaymentGetTransactionsParamsMercuryCategory = "Advertising"
+	PaymentGetTransactionsParamsMercuryCategoryAirlines             PaymentGetTransactionsParamsMercuryCategory = "Airlines"
+	PaymentGetTransactionsParamsMercuryCategoryAlcoholAndBars       PaymentGetTransactionsParamsMercuryCategory = "AlcoholAndBars"
+	PaymentGetTransactionsParamsMercuryCategoryBooksAndNewspaper    PaymentGetTransactionsParamsMercuryCategory = "BooksAndNewspaper"
+	PaymentGetTransactionsParamsMercuryCategoryCarRental            PaymentGetTransactionsParamsMercuryCategory = "CarRental"
+	PaymentGetTransactionsParamsMercuryCategoryCharity              PaymentGetTransactionsParamsMercuryCategory = "Charity"
+	PaymentGetTransactionsParamsMercuryCategoryClothing             PaymentGetTransactionsParamsMercuryCategory = "Clothing"
+	PaymentGetTransactionsParamsMercuryCategoryConferences          PaymentGetTransactionsParamsMercuryCategory = "Conferences"
+	PaymentGetTransactionsParamsMercuryCategoryEducation            PaymentGetTransactionsParamsMercuryCategory = "Education"
+	PaymentGetTransactionsParamsMercuryCategoryElectronics          PaymentGetTransactionsParamsMercuryCategory = "Electronics"
+	PaymentGetTransactionsParamsMercuryCategoryEntertainment        PaymentGetTransactionsParamsMercuryCategory = "Entertainment"
+	PaymentGetTransactionsParamsMercuryCategoryFacilitiesExpenses   PaymentGetTransactionsParamsMercuryCategory = "FacilitiesExpenses"
+	PaymentGetTransactionsParamsMercuryCategoryFees                 PaymentGetTransactionsParamsMercuryCategory = "Fees"
+	PaymentGetTransactionsParamsMercuryCategoryFoodDelivery         PaymentGetTransactionsParamsMercuryCategory = "FoodDelivery"
+	PaymentGetTransactionsParamsMercuryCategoryFuelAndGas           PaymentGetTransactionsParamsMercuryCategory = "FuelAndGas"
+	PaymentGetTransactionsParamsMercuryCategoryGambling             PaymentGetTransactionsParamsMercuryCategory = "Gambling"
+	PaymentGetTransactionsParamsMercuryCategoryGovernmentServices   PaymentGetTransactionsParamsMercuryCategory = "GovernmentServices"
+	PaymentGetTransactionsParamsMercuryCategoryGrocery              PaymentGetTransactionsParamsMercuryCategory = "Grocery"
+	PaymentGetTransactionsParamsMercuryCategoryGroundTransportation PaymentGetTransactionsParamsMercuryCategory = "GroundTransportation"
+	PaymentGetTransactionsParamsMercuryCategoryInsurance            PaymentGetTransactionsParamsMercuryCategory = "Insurance"
+	PaymentGetTransactionsParamsMercuryCategoryInternetAndTelephone PaymentGetTransactionsParamsMercuryCategory = "InternetAndTelephone"
+	PaymentGetTransactionsParamsMercuryCategoryLegal                PaymentGetTransactionsParamsMercuryCategory = "Legal"
+	PaymentGetTransactionsParamsMercuryCategoryLodging              PaymentGetTransactionsParamsMercuryCategory = "Lodging"
+	PaymentGetTransactionsParamsMercuryCategoryMedical              PaymentGetTransactionsParamsMercuryCategory = "Medical"
+	PaymentGetTransactionsParamsMercuryCategoryMemberships          PaymentGetTransactionsParamsMercuryCategory = "Memberships"
+	PaymentGetTransactionsParamsMercuryCategoryOfficeSupplies       PaymentGetTransactionsParamsMercuryCategory = "OfficeSupplies"
+	PaymentGetTransactionsParamsMercuryCategoryOtherTravel          PaymentGetTransactionsParamsMercuryCategory = "OtherTravel"
+	PaymentGetTransactionsParamsMercuryCategoryParking              PaymentGetTransactionsParamsMercuryCategory = "Parking"
+	PaymentGetTransactionsParamsMercuryCategoryPolitical            PaymentGetTransactionsParamsMercuryCategory = "Political"
+	PaymentGetTransactionsParamsMercuryCategoryProfessionalServices PaymentGetTransactionsParamsMercuryCategory = "ProfessionalServices"
+	PaymentGetTransactionsParamsMercuryCategoryRestaurants          PaymentGetTransactionsParamsMercuryCategory = "Restaurants"
+	PaymentGetTransactionsParamsMercuryCategoryRetail               PaymentGetTransactionsParamsMercuryCategory = "Retail"
+	PaymentGetTransactionsParamsMercuryCategoryRideshareAndTaxis    PaymentGetTransactionsParamsMercuryCategory = "RideshareAndTaxis"
+	PaymentGetTransactionsParamsMercuryCategoryShipping             PaymentGetTransactionsParamsMercuryCategory = "Shipping"
+	PaymentGetTransactionsParamsMercuryCategorySoftware             PaymentGetTransactionsParamsMercuryCategory = "Software"
+	PaymentGetTransactionsParamsMercuryCategoryTaxes                PaymentGetTransactionsParamsMercuryCategory = "Taxes"
+	PaymentGetTransactionsParamsMercuryCategoryUtilities            PaymentGetTransactionsParamsMercuryCategory = "Utilities"
+	PaymentGetTransactionsParamsMercuryCategoryVehicleExpenses      PaymentGetTransactionsParamsMercuryCategory = "VehicleExpenses"
+)
 
 // Sort order. Can be 'asc' or 'desc'. Defaults to 'desc'
 type PaymentGetTransactionsParamsOrder string
