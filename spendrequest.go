@@ -65,7 +65,10 @@ func (r *SpendRequestService) New(ctx context.Context, params SpendRequestNewPar
 // resend `amount` to keep the requested spending limit; omitting `amount` or
 // sending `null` clears the stored limit. For limit requests, `amount` is required
 // and is the requested new total spending limit on `cardLimit`-funded cards or the
-// requested additional budget allocation increase on `budgets`-funded cards.
+// requested additional budget allocation increase on `budgets`-funded cards. When
+// `extendsTemporaryLimit` is true, the request asks only for more time on the
+// card's temporary limit: only `memo` and `expirationDate` can change, so resend
+// the current `amount`.
 func (r *SpendRequestService) Update(ctx context.Context, spendRequestID string, params SpendRequestUpdateParams, opts ...option.RequestOption) (res *SpendRequest, err error) {
 	if !param.IsOmitted(params.IdempotencyKey) {
 		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
@@ -200,6 +203,10 @@ type SpendRequest struct {
 	// Requested expiration date (custom card expiry for card requests, or end date for
 	// temporary limit requests).
 	ExpirationDate time.Time `json:"expirationDate" api:"nullable" format:"date"`
+	// Whether a @limit@ request asks only to move the last day of the card's current
+	// temporary limit, keeping its amount. Only @memo@ and @expirationDate@ of such a
+	// request can be updated. Omitted on @card@ requests.
+	ExtendsTemporaryLimit bool `json:"extendsTemporaryLimit" api:"nullable"`
 	// Card issued when a card request was approved.
 	IssuedCardID string `json:"issuedCardId" api:"nullable" format:"uuid"`
 	// Limit reset period for card requests (@daily@, @weekly@, @monthly@, or
@@ -220,27 +227,28 @@ type SpendRequest struct {
 	SpendLimitType SpendRequestSpendLimitType `json:"spendLimitType" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID               respjson.Field
-		CreatedAt        respjson.Field
-		Memo             respjson.Field
-		RequesterUserID  respjson.Field
-		Status           respjson.Field
-		Type             respjson.Field
-		UpdatedAt        respjson.Field
-		Amount           respjson.Field
-		CardID           respjson.Field
-		CardKind         respjson.Field
-		CardRealm        respjson.Field
-		Duration         respjson.Field
-		ExpirationDate   respjson.Field
-		IssuedCardID     respjson.Field
-		LimitPeriod      respjson.Field
-		Nickname         respjson.Field
-		ReviewedAt       respjson.Field
-		ReviewedByUserID respjson.Field
-		SpendLimitType   respjson.Field
-		ExtraFields      map[string]respjson.Field
-		raw              string
+		ID                    respjson.Field
+		CreatedAt             respjson.Field
+		Memo                  respjson.Field
+		RequesterUserID       respjson.Field
+		Status                respjson.Field
+		Type                  respjson.Field
+		UpdatedAt             respjson.Field
+		Amount                respjson.Field
+		CardID                respjson.Field
+		CardKind              respjson.Field
+		CardRealm             respjson.Field
+		Duration              respjson.Field
+		ExpirationDate        respjson.Field
+		ExtendsTemporaryLimit respjson.Field
+		IssuedCardID          respjson.Field
+		LimitPeriod           respjson.Field
+		Nickname              respjson.Field
+		ReviewedAt            respjson.Field
+		ReviewedByUserID      respjson.Field
+		SpendLimitType        respjson.Field
+		ExtraFields           map[string]respjson.Field
+		raw                   string
 	} `json:"-"`
 }
 
@@ -367,12 +375,16 @@ type SpendRequestUpdateParams struct {
 	// A dollar amount
 	Amount param.Opt[float64] `json:"amount,omitzero"`
 	// When true, clears a previously set expiration date on a temporary limit request.
-	// Cannot be combined with @expirationDate@.
+	// Cannot be combined with @expirationDate@, or used when @extendsTemporaryLimit@
+	// is true.
 	ClearExpirationDate param.Opt[bool] `json:"clearExpirationDate,omitzero"`
 	// Updated expiration date. Cannot be combined with @clearExpirationDate: true@.
+	// When @extendsTemporaryLimit@ is true, it must be after the temporary limit's
+	// current last day.
 	ExpirationDate param.Opt[time.Time] `json:"expirationDate,omitzero" format:"date"`
 	IdempotencyKey param.Opt[string]    `header:"Idempotency-Key,omitzero" json:"-"`
 	// Updated @permanent@ or @temporary@ duration. Omit to keep the stored duration.
+	// When @extendsTemporaryLimit@ is true, only @temporary@ is accepted.
 	//
 	// Any of "permanent", "temporary".
 	Duration SpendRequestDuration `json:"duration,omitzero"`
