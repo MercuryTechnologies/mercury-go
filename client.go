@@ -46,6 +46,8 @@ type Client struct {
 	Accounting AccountingService
 	// Manage bank accounts
 	Accounts AccountService
+	// Manage transactions
+	Attachments AttachmentService
 	// Manage payment recipients
 	Recipients RecipientService
 	// Manage transactions
@@ -108,6 +110,7 @@ func NewClient(opts ...option.RequestOption) (r Client) {
 	r.Webhooks = NewWebhookService(opts...)
 	r.Accounting = NewAccountingService(opts...)
 	r.Accounts = NewAccountService(opts...)
+	r.Attachments = NewAttachmentService(opts...)
 	r.Recipients = NewRecipientService(opts...)
 	r.Transactions = NewTransactionService(opts...)
 	r.Onboarding = NewOnboardingService(opts...)

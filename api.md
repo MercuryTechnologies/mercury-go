@@ -459,6 +459,16 @@ Methods:
 - <code title="get /account/{accountId}/transaction/{transactionId}">client.Accounts.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountService.GetTransaction">GetTransaction</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, transactionID <a href="https://pkg.go.dev/builtin#string">string</a>, query <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountGetTransactionParams">AccountGetTransactionParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#Transaction">Transaction</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 - <code title="get /account/{accountId}/cards">client.Accounts.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountService.GetCards">GetCards</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, accountID <a href="https://pkg.go.dev/builtin#string">string</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AccountGetCardsResponse">AccountGetCardsResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 
+# Attachments
+
+Response Types:
+
+- <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AttachmentUploadURL">AttachmentUploadURL</a>
+
+Methods:
+
+- <code title="post /attachments">client.Attachments.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AttachmentService.NewUploadURL">NewUploadURL</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, params <a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AttachmentNewUploadURLParams">AttachmentNewUploadURLParams</a>) (\*<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go">mercury</a>.<a href="https://pkg.go.dev/github.com/MercuryTechnologies/mercury-go#AttachmentUploadURL">AttachmentUploadURL</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+
 # Recipients
 
 Params Types:
