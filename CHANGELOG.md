@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.20.0...v0.21.0) (2026-12-31)
+
+
+### Features
+
+* **stainless:** add attachments upload URL endpoint ([623988d](https://github.com/MercuryTechnologies/mercury-go/commit/623988d876485f8e10ea1220e0dbf964012996bb))
+
+
+### Chores
+
+* sync specs from MWB@v2026.12.29.89906+b316267 ([b14ce77](https://github.com/MercuryTechnologies/mercury-go/commit/b14ce77ebd031bdd65b90fdc17b574e770b47b45))
+* sync specs from MWB@v2026.12.30.90131+3af2f63 ([a7856ff](https://github.com/MercuryTechnologies/mercury-go/commit/a7856ffba3671690f0cf351a08282a0816d817cb))
+* sync specs from MWB@v2026.12.30.90156+7642da2 ([ccb57fe](https://github.com/MercuryTechnologies/mercury-go/commit/ccb57fe7478abbe5e850998acb705ebc308aed86))
+
 ## [0.20.0](https://github.com/MercuryTechnologies/mercury-go/compare/v0.19.0...v0.20.0) (2026-12-25)
 
 
